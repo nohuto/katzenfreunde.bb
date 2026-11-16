@@ -48,10 +48,7 @@ const files: Record<string, string> = {
     'assets/media/resources/tierarztpraxis-bietigheim-bissingen-logo.webp',
   'flohmarkt-stand-2': 'assets/media/resources/flohmarkt-seitenmotiv-2.jpg',
   'ratgeber-garten': 'assets/media/resources/katzenratgeber-seitenbild.jpg',
-  'katze-getigert':
-    'assets/media/resources/junge-getigerte-katze-vermittlung.webp',
-  'franzi-portraet': 'assets/media/resources/franzi-vermittlung.webp',
-  'franzi-liegend': 'assets/media/resources/franzi-vermittlung-2.webp',
+  lola: 'assets/media/resources/lola-vermittlung.webp',
   einfangaktion: 'assets/media/resources/einfangaktion-zwei-helferinnen.jpg',
   futterstelle: 'assets/media/resources/futterstelle-miri.jpg',
   'vereinsarchiv-garten':
