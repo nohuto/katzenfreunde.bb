@@ -13,13 +13,21 @@ import '../styles/site.css';
 
 interface Props {
   title: string;
+  appendSiteName?: boolean;
   description: string;
   page: PageKey | null;
   path: string;
   noindex?: boolean;
 }
 
-const { title, description, page, path, noindex = false } = Astro.props;
+const {
+  title,
+  appendSiteName = true,
+  description,
+  page,
+  path,
+  noindex = false,
+} = Astro.props;
 const canonical = new URL(path, Astro.site);
 const favicon = await getImage({
   src: faviconSource,
@@ -27,7 +35,7 @@ const favicon = await getImage({
   format: 'webp',
 });
 const name = 'Katzenfreunde Bietigheim-Bissingen';
-const fullTitle = page === 'start' ? `${name} e. V.` : `${title} - ${name}`;
+const fullTitle = appendSiteName ? `${title} - ${name}` : title;
 const shareImage = new URL('/share.jpg', Astro.site);
 const international = (number: string) =>
   `+49${number.replace(/\D/g, '').slice(1)}`;

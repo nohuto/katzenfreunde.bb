@@ -48,6 +48,16 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+  align-items: start;
+}
+.profiles--masonry {
+  grid-auto-flow: dense;
+  grid-auto-rows: 1px;
+  row-gap: 0;
+  margin-bottom: -1.5rem;
+}
+.profiles--masonry > .profile {
+  height: max-content;
 }
 .profile {
   display: grid;
@@ -62,6 +72,12 @@
 }
 .profile__photo img {
   object-position: 50% 35%;
+}
+.profile--image-only .profile__photo {
+  aspect-ratio: auto;
+}
+.profile--image-only .profile__photo img {
+  height: auto;
 }
 .profile__body {
   display: flex;
@@ -125,6 +141,9 @@
   padding: 0;
   overflow: hidden;
   grid-template-rows: auto 1fr;
+}
+.profile--image-only {
+  grid-template-rows: auto;
 }
 .profile__photo {
   border-radius: 0;

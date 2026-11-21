@@ -49,6 +49,10 @@ const files: Record<string, string> = {
   'flohmarkt-stand-2': 'assets/media/resources/flohmarkt-seitenmotiv-2.jpg',
   'ratgeber-garten': 'assets/media/resources/katzenratgeber-seitenbild.jpg',
   lola: 'assets/media/resources/lola-vermittlung.webp',
+  mutz: 'assets/media/resources/mutz-vermittlung.webp',
+  'max-napoleon': 'assets/media/resources/max-napoleon-vermittlung.webp',
+  'geschwister-vermittlung':
+    'assets/media/resources/geschwister-vermittlung.webp',
   einfangaktion: 'assets/media/resources/einfangaktion-zwei-helferinnen.jpg',
   futterstelle: 'assets/media/resources/futterstelle-miri.jpg',
   'vereinsarchiv-garten':

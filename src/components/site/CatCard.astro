@@ -1,0 +1,51 @@
+---
+import Photo from './Photo.astro';
+import Icon from '../ui/Icon.astro';
+import type { CatListing } from '../../data/cats';
+import { contact } from '../../data/site';
+
+interface Props {
+  cat: CatListing;
+  eager?: boolean;
+}
+
+const { cat, eager = false } = Astro.props;
+const hasText = Boolean(cat.paragraphs?.length);
+const inquiry = cat.inquiry ?? {
+  href: `${contact.mailHref}?subject=${encodeURIComponent(`Anfrage ${cat.name}`)}`,
+  label: hasText ? `Nach ${cat.name} fragen` : 'Anfragen',
+  icon: 'envelope-simple' as const,
+};
+---
+
+<li
+  id={cat.id}
+  class:list={['profile', { 'profile--image-only': !hasText }]}
+  aria-label={cat.name}
+>
+  <Photo
+    name={cat.photo}
+    widths={[480, 800, 1200]}
+    sizes="(max-width: 63.99rem) 100vw, 600px"
+    alt={cat.alt}
+    class="profile__photo"
+    eager={eager}
+    zoom
+  />
+  <div class="profile__body">
+    {hasText && (
+      <>
+        <h3>{cat.name}</h3>
+        <div class="profile__text">
+          {cat.paragraphs!.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </>
+    )}
+    <a class="btn" href={inquiry.href}>
+      <Icon name={inquiry.icon} />
+      {inquiry.label}
+    </a>
+  </div>
+</li>

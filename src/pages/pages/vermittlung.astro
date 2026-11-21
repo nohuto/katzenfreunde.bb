@@ -1,10 +1,12 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Photo from '../../components/site/Photo.astro';
+import CatCard from '../../components/site/CatCard.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { getImage } from 'astro:assets';
 import { photo } from '../../data/photos';
 import { contact, routes } from '../../data/site';
+import { cats } from '../../data/cats';
 const poster = await getImage({
   src: photo('plakat-pflegestellen'),
   width: 1536,
@@ -14,8 +16,9 @@ const poster = await getImage({
 ---
 
 <Site
-  title="Katzen suchen ein Zuhause"
-  description="Die Katzen der Katzenfreunde Bietigheim-Bissingen, der Ablauf der Vermittlung, Schutzgebühren und Formulare."
+  title="Vermittlung"
+  appendSiteName={false}
+  description="Lola, Mutz und zwei Katzenpaare suchen ein Zuhause. Lernen Sie die Katzen kennen und erfahren Sie mehr über die Vermittlung, Schutzgebühren und Formulare."
   page="vermittlung"
   path="/pages/vermittlung.html"
 >
@@ -68,35 +71,12 @@ const poster = await getImage({
   <section class="section section--tint" id="katzen" aria-labelledby="t-katzen">
     <div class="wrap">
       <div class="section__head">
-        <h2 id="t-katzen">Diese Katze sucht ein Zuhause</h2>
+        <h2 id="t-katzen">Diese Katzen suchen ein Zuhause</h2>
       </div>
-      <ul class="profiles">
-        <li class="profile">
-          <Photo
-            name="lola"
-            widths={[160, 480, 800, 1200]}
-            sizes="(max-width: 63.99rem) 100vw, 600px"
-            alt="Lola, schwarz-weiße Katze, auf einer mit Teppich belegten Holztreppe"
-            class="profile__photo"
-            eager
-            zoom
-          />
-          <div class="profile__body">
-            <h3>Lola</h3>
-            <p class="profile__text">
-              Lola weiblich ist 2 Jahre alt, kastriert, - sie liebt die Ruhe,
-              ist pflegeleicht und gerne im Freien. Mit ihr ist man nicht
-              alleine und man kann ein harmonisches Miteinander entwickeln.
-            </p>
-            <a
-              class="btn"
-              href="mailto:info@katzenfreunde-bietigheim-bissingen.de?subject=Anfrage%20Lola"
-            >
-              <Icon name="envelope-simple" />
-              Nach Lola fragen
-            </a>
-          </div>
-        </li>
+      <ul class="profiles" data-profiles>
+        {cats.map((cat, index) => (
+          <CatCard cat={cat} eager={index < 2} />
+        ))}
       </ul>
     </div>
   </section>

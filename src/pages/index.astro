@@ -5,10 +5,12 @@ import Photo from '../components/site/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import { contact, external, routes } from '../data/site';
 import { events } from '../data/events';
+import { cats } from '../data/cats';
 ---
 
 <Site
-  title="Start"
+  title="Katzenfreunde BiBi e. V."
+  appendSiteName={false}
   description="Die Katzenfreunde Bietigheim-Bissingen helfen seit 1991 herrenlosen, ausgesetzten und verletzten Katzen in der Region."
   page="start"
   path="/"
@@ -36,21 +38,26 @@ import { events } from '../data/events';
         </div>
       </section>
       <section class="info glass" aria-labelledby="t-katzen-a">
-        <h2 id="t-katzen-a">Lola sucht ein Zuhause</h2>
+        <h2 id="t-katzen-a">Katzen suchen ein Zuhause</h2>
         <div class="stack-av">
-          <Photo
-            name="lola"
-            widths={[160]}
-            sizes="72px"
-            alt="Lola, schwarz-weiße Katze"
-          />
+          {cats
+            .filter((cat) => cat.paragraphs?.length)
+            .map((cat) => (
+              <Photo
+                name={cat.photo}
+                widths={[160]}
+                sizes="72px"
+                alt={cat.alt}
+              />
+            ))}
         </div>
         <p>
-          Vielleicht findet Lola bei Ihnen ihr neues Zuhause. Die zweijährige
-          Katze ist kastriert, pflegeleicht und gerne draußen.
+          Lernen Sie unsere Katzen kennen und entdecken Sie, wer zu Ihnen passen
+          könnte. Wenn Ihnen eine ans Herz geht, freuen wir uns über Ihre
+          Nachricht und helfen Ihnen gern beim Kennenlernen.
         </p>
         <a class="go" href={routes.vermittlung}>
-          <span>Lola kennenlernen</span>
+          <span>Unsere Katzen kennenlernen</span>
           <Icon name="arrow-right" />
         </a>
       </section>
@@ -105,9 +112,10 @@ import { events } from '../data/events';
       <ul class="tasks">
         <li>
           <Photo
-            name="lola"
+            name="mutz"
             widths={[160, 320, 480, 800]}
             sizes="(max-width: 63.99rem) 50vw, 290px"
+            alt="Mutz, grauer Britisch-Kurzhaar-Kater"
           />
           <h3>
             <a href={routes.vermittlung}>Katze adoptieren</a>
