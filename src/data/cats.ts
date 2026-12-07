@@ -22,16 +22,6 @@ export const cats: CatListing[] = [
     ],
   },
   {
-    id: 'mutz',
-    name: 'Mutz',
-    photo: 'mutz',
-    alt: 'Mutz, grauer Britisch-Kurzhaar-Kater, sitzt auf einem Teppich',
-    paragraphs: [
-      'Liebe Katzenfreunde,',
-      "Leider ist Mutz' Bezugsperson, mein Schwiegervater, von uns gegangen und nun suchen wir dringend ein neues Zuhause. Mutz ist ca. 5 Jahre alt und ein britischer Kurzhaarkater, der bisher nur in der Wohnung gelebt hat. Da er nur eine Bezugsperson bisher hatte, ist er anderen Menschen gegenüber sehr ängstlich und zurückhaltend. Deshalb sollte er in ein neues Zuhause, in dem ihm von einer neuen Katzenerfahrenen Bezugsperson Geduld und ein Ort zum Zurückziehen geschenkt wird. Weitere Infos müssen wir erst noch in Erfahrung bringen. Mutz bringt seinen eigenen Kratzbaum mit, das ein Einleben erleichtern sollte.",
-    ],
-  },
-  {
     id: 'max-und-napoleon',
     name: 'Max und Napoleon',
     photo: 'max-napoleon',
