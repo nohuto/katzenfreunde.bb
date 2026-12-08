@@ -45,13 +45,13 @@
 }
 .fold__t {
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
 }
 .fold__t small {
   display: block;
   margin-top: 0.15rem;
   font-weight: var(--body-weight);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
   color: var(--muted);
 }
 .fold .fold__chev {

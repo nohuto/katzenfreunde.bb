@@ -11,7 +11,7 @@
   margin-top: var(--space-l);
 }
 .reach__label {
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
   color: var(--muted);
   margin-bottom: 0.2rem;
 }
@@ -22,7 +22,7 @@
 }
 .reach__val {
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: var(--fs-body);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -45,7 +45,7 @@
 }
 .badge__role {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
   margin-top: 0.2rem;
 }
 .badge__ways {

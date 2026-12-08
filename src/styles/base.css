@@ -19,7 +19,7 @@ body {
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
-  font: var(--body-weight) 1.0625rem / 1.65 var(--font-body);
+  font: var(--body-weight) var(--fs-body) / 1.65 var(--font-body);
   color: var(--ink);
   background: var(--paper);
   -webkit-tap-highlight-color: transparent;
@@ -44,13 +44,13 @@ h3 {
   margin: 0;
 }
 h1 {
-  font-size: clamp(2.125rem, 1.45rem + 2.7vw, 3.5rem);
+  font-size: var(--fs-h1);
 }
 h2 {
-  font-size: clamp(1.6rem, 1.3rem + 1.25vw, 2.25rem);
+  font-size: var(--fs-h2);
 }
 h3 {
-  font-size: 1.3rem;
+  font-size: var(--fs-l);
   line-height: calc(var(--head-lh) + 0.08);
 }
 p {
@@ -106,7 +106,7 @@ a:hover {
 .lead {
   max-width: 52rem;
   hyphens: manual;
-  font-size: 1.1875rem;
+  font-size: var(--fs-lead);
   line-height: 1.6;
 }
 @media (max-width: 47.99rem) {
@@ -143,7 +143,7 @@ label:has(> input) input {
 }
 
 .h-small {
-  font-size: 1.4rem;
+  font-size: var(--fs-l);
   margin-bottom: 0.75rem;
 }
 .prose h2 {
@@ -154,8 +154,7 @@ label:has(> input) input {
 }
 .wrap.col-l {
   max-width: calc(52rem + 2 * var(--gutter));
-  padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem)
-    clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-block: var(--space-l) clamp(3rem, 2rem + 4vw, 5.5rem);
 }
 .wrap.col-l > h1 {
   margin-bottom: 0.75rem;

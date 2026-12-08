@@ -6,7 +6,7 @@
 .source {
   margin-top: 1rem;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
 }
 .tips {
   padding-bottom: var(--space-l);

@@ -19,8 +19,9 @@ export function initMenu(): void {
     button.setAttribute('aria-expanded', String(open));
     label.textContent = open ? 'Schließen' : 'Menü';
     for (const el of outside) el.toggleAttribute('inert', open);
-    if (open)
-      nav.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+    if (!open) return;
+    document.querySelector<HTMLElement>(':popover-open')?.hidePopover();
+    nav.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   };
   matchMedia('(min-width: 75rem)').addEventListener('change', () =>
     setOpen(false),

@@ -10,7 +10,6 @@ permissions:
 
 concurrency:
   group: deploy-production
-  cancel-in-progress: false
 
 jobs:
   deploy:

@@ -38,6 +38,7 @@ function initGiroCode(give: HTMLElement) {
   const qr = give.querySelector<HTMLElement>('[data-qr]');
   const tiers = [...give.querySelectorAll<HTMLElement>('[data-tier]')];
   const error = give.querySelector<HTMLElement>('[data-amount-error]');
+  const qrError = give.querySelector<HTMLElement>('[data-qr-error]');
   const hint = input?.getAttribute('aria-describedby') ?? '';
   if (!input || !qr) return;
   const blank = qr.innerHTML;
@@ -52,6 +53,7 @@ function initGiroCode(give: HTMLElement) {
   };
 
   const drawCode = async (amount: number | null, mine: number) => {
+    if (qrError) qrError.hidden = true;
     if (!amount) {
       qr.innerHTML = blank;
       return;
@@ -66,7 +68,9 @@ function initGiroCode(give: HTMLElement) {
         color: { dark: '#1c2519', light: '#ffffff' },
       });
     } catch {
-      if (mine === request) qr.innerHTML = blank;
+      if (mine !== request) return;
+      qr.innerHTML = blank;
+      if (qrError) qrError.hidden = false;
       return;
     }
     if (mine !== request) return;
@@ -101,10 +105,10 @@ function initTip(tip: HTMLElement) {
   const buttons = [
     ...document.querySelectorAll<HTMLElement>('[popovertarget="betrag-info"]'),
   ];
-  if (!buttons.length) return;
+  const [first] = buttons;
+  if (!first) return;
   const place = () => {
-    const button =
-      buttons.find((el) => el.getClientRects().length) ?? buttons[0];
+    const button = buttons.find((el) => el.getClientRects().length) ?? first;
     const r = button.getBoundingClientRect();
     const left = Math.max(
       16,

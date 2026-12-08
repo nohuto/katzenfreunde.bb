@@ -33,7 +33,7 @@ svg.i {
   min-height: var(--touch);
   padding: 0.3rem 0.1rem 0.6rem;
   border-radius: 0;
-  font: 650 1rem/1.2 var(--font-body);
+  font: 650 var(--fs-body)/1.2 var(--font-body);
   text-decoration: none;
 }
 .btn-row {
@@ -62,7 +62,7 @@ svg.i {
 }
 .info h2 {
   line-height: calc(var(--head-lh) + 0.08);
-  font-size: 1.3rem;
+  font-size: var(--fs-l);
 }
 .info p {
   color: var(--muted);
@@ -304,11 +304,10 @@ svg.i {
   flex: none;
 }
 .tel--l .num {
-  font: var(--head-weight) 1.5rem / 1.1 var(--font-head);
+  font: var(--head-weight) var(--fs-xl) / 1.1 var(--font-head);
 }
 .tel--xl .num {
-  font: var(--head-weight) clamp(1.6rem, 1.3rem + 1vw, 2rem) / 1.1
-    var(--font-head);
+  font: var(--head-weight) var(--fs-num-xl) / 1.1 var(--font-head);
   white-space: nowrap;
 }
 .tel--xl svg {
@@ -316,8 +315,7 @@ svg.i {
   height: 1.35rem;
 }
 .tel--hero .num {
-  font: var(--head-weight) clamp(2.4rem, 1.6rem + 3vw, 3.75rem) / 1
-    var(--font-head);
+  font: var(--head-weight) var(--fs-num-hero) / 1 var(--font-head);
 }
 .tel--hero svg {
   width: 1.75rem;
@@ -374,7 +372,7 @@ svg.i {
 .docs small {
   display: block;
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
 }
 .duo {
   display: grid;
@@ -411,7 +409,7 @@ svg.i {
 }
 .dates span {
   opacity: 0.85;
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .cta-row p a {
   overflow-wrap: anywhere;
@@ -480,7 +478,7 @@ svg.i {
 .glass .tip__note {
   margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
 }
 @media (prefers-reduced-motion: no-preference) {
   a,

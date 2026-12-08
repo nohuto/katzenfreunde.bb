@@ -42,13 +42,13 @@
 .brand__name {
   font-family: var(--font-head);
   font-weight: var(--head-weight);
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   line-height: 1.05;
 }
 .brand__name small {
   display: block;
   white-space: nowrap;
-  font: 500 0.8125rem/1.3 var(--font-body);
+  font: 500 var(--fs-xs)/1.3 var(--font-body);
   color: var(--muted);
   margin-top: 0.15rem;
 }
@@ -151,7 +151,7 @@
   }
   .nav a {
     min-height: 52px;
-    font-size: 1.0625rem;
+    font-size: var(--fs-body);
     padding-inline: 0.25rem;
   }
   .quick {
@@ -169,7 +169,7 @@
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.9375rem;
+    font-size: var(--fs-m);
   }
   .quick li + li a {
     border-left: 1px solid var(--line);
@@ -196,7 +196,7 @@
   color: var(--on-band);
 }
 .contact-strip h3 {
-  font: 600 0.9375rem/1.3 var(--font-body);
+  font: 600 var(--fs-m)/1.3 var(--font-body);
   margin-bottom: 0.4rem;
   color: var(--band-muted);
 }
@@ -204,7 +204,7 @@
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .foot__cols {
   display: grid;
@@ -212,7 +212,7 @@
   gap: 2rem;
 }
 .foot h2 {
-  font: 600 0.9375rem/1.3 var(--font-body);
+  font: 600 var(--fs-m)/1.3 var(--font-body);
   color: var(--muted);
   margin-bottom: 0.5rem;
 }
@@ -463,7 +463,7 @@
   .js .nav > ul > li > a {
     min-height: 54px;
     color: var(--band-muted);
-    font: var(--head-weight) 1.5rem/1.2 var(--font-head);
+    font: var(--head-weight) var(--fs-xl)/1.2 var(--font-head);
     white-space: normal;
   }
   .js .nav a[aria-current] {
@@ -504,7 +504,7 @@
   .js .nav__sub a {
     min-height: var(--touch);
     color: var(--band-muted);
-    font: 500 0.9375rem/1.3 var(--font-body);
+    font: 500 var(--fs-m)/1.3 var(--font-body);
     white-space: normal;
   }
   .js .nav__donate {
@@ -520,7 +520,7 @@
     gap: 0.6rem;
     min-height: 58px;
     color: #1c2519;
-    font: 700 1.125rem/1.2 var(--font-body);
+    font: 700 var(--fs-lead)/1.2 var(--font-body);
   }
   .js .nav__donate a::after {
     content: '';
@@ -590,7 +590,7 @@
 }
 @media (max-width: 23rem) {
   .brand__name {
-    font-size: 1.05rem;
+    font-size: var(--fs-body);
   }
   .head__bar {
     gap: 0.35rem;

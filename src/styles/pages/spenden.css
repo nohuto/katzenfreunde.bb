@@ -34,7 +34,7 @@
   border-left: 1px solid var(--line);
 }
 .slip dt {
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 .slip dd {
@@ -46,7 +46,7 @@
   font-weight: 600;
 }
 .slip__iban {
-  font-size: 1.1875rem;
+  font-size: var(--fs-lead);
   letter-spacing: 0.02em;
   text-wrap: balance;
 }
@@ -123,7 +123,7 @@
 .ways b {
   display: block;
   color: var(--ink);
-  font: var(--head-weight) 1.15rem / 1.2 var(--font-head);
+  font: var(--head-weight) var(--fs-lead) / 1.2 var(--font-head);
   margin-bottom: 0.15rem;
 }
 .ways a:hover b {
@@ -145,8 +145,7 @@
   margin-top: var(--space-m);
 }
 .figs__n {
-  font: var(--head-weight) clamp(2.2rem, 1.6rem + 2vw, 3rem) / 1
-    var(--font-head);
+  font: var(--head-weight) var(--fs-num-fig) / 1 var(--font-head);
   color: var(--brand);
   margin-bottom: 0.5rem;
 }
@@ -157,7 +156,7 @@
 .asknote {
   margin-top: var(--space-l);
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .copy {
   position: relative;
@@ -199,7 +198,7 @@
   border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
-  font: 600 1.0625rem/1.2 var(--font-body);
+  font: 600 var(--fs-body)/1.2 var(--font-body);
 }
 .slip__amount input::placeholder {
   color: var(--muted);
@@ -209,17 +208,10 @@
   flex-wrap: wrap;
 }
 .slip__error:not([hidden]) {
-  display: flex;
   flex-basis: 100%;
-  align-items: center;
-  gap: 0.4rem;
   margin: 0.4rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
   font-weight: var(--body-weight);
-}
-.slip__error svg {
-  flex: none;
-  color: var(--brand);
 }
 .slip__amount input:focus-visible {
   outline: 3px solid var(--focus);
@@ -243,9 +235,14 @@
   box-shadow: 0 0 0 1px var(--line);
 }
 .qr p {
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   line-height: 1.4;
+}
+.qr .slip__error svg {
+  margin-inline-end: 0.3rem;
+  vertical-align: -0.15em;
+  color: var(--brand);
 }
 .give > .give__alt {
   margin-top: 1rem;
@@ -301,7 +298,7 @@
   border-radius: var(--radius-l);
   box-shadow: var(--lift);
   color: var(--ink);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .tip__t {
   margin-bottom: 0.55rem;
@@ -353,7 +350,7 @@
     margin: -0.5rem -0.35rem -0.5rem auto;
     border-radius: var(--radius-s);
     color: var(--band-muted);
-    font: 500 0.8125rem/1.25 var(--font-body);
+    font: 500 var(--fs-xs)/1.25 var(--font-body);
     text-align: right;
   }
   .tip__btn--head:is(:hover, :focus-visible) {

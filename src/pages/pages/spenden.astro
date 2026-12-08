@@ -171,7 +171,6 @@ import {
                     data-amount-error
                     hidden
                   >
-                    <Icon name="warning-circle" />
                     Bitte geben Sie einen Betrag in Euro ein, zum Beispiel 25.
                   </p>
                 </dd>
@@ -194,6 +193,11 @@ import {
                 Scannen Sie den Code mit Ihrer Banking-App. Ein eingetragener
                 Betrag ist darin schon enthalten. Ihre Anschrift ergänzen Sie
                 bitte im Verwendungszweck.
+              </p>
+              <p class="slip__error" data-qr-error hidden>
+                <Icon name="warning-circle" />
+                Der QR-Code konnte nicht mit Betrag erstellt werden. Bitte geben
+                Sie den Betrag in Ihrer Banking-App ein.
               </p>
             </div>
           </div>

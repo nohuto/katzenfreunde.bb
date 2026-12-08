@@ -7,7 +7,7 @@
 .snap {
   break-inside: avoid;
   margin-bottom: 2.25rem;
-  font-size: 0.975rem;
+  font-size: var(--fs-m);
 }
 .snap__photos {
   display: grid;
@@ -25,7 +25,7 @@
 }
 .snap h2 {
   margin: 0.4rem 0 0.35rem;
-  font-size: 1.35rem;
+  font-size: var(--fs-l);
 }
 .snap__report {
   margin-inline: 0.25rem;
@@ -33,7 +33,7 @@
 .snap__intro,
 .from {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
 }
 .snap__intro {
   margin-bottom: 0.5rem;

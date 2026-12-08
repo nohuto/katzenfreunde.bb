@@ -31,7 +31,7 @@
   padding: 0.3rem 0;
   color: var(--muted);
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .chip__n {
   color: var(--muted);
@@ -61,19 +61,19 @@
   line-height: 1.15;
 }
 .list__d {
-  font: 700 1.25rem / 1.1 var(--font-head);
+  font: 700 var(--fs-l) / 1.1 var(--font-head);
 }
 .list__y {
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 .list__t {
   margin: 0 0 0.3rem;
-  font: 600 1.25rem/1.35 var(--font-body);
+  font: 600 var(--fs-l)/1.35 var(--font-body);
 }
 .list__main p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .list__img {
   aspect-ratio: 4 / 3;
@@ -95,7 +95,7 @@
 .list__type {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.8125rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 .list__row[data-kind='termin'] .list__type {

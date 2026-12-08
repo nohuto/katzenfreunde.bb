@@ -32,6 +32,11 @@ const favicon = await getImage({
   width: 64,
   format: 'webp',
 });
+const touchIcon = await getImage({
+  src: faviconSource,
+  width: 180,
+  format: 'png',
+});
 const name = 'Katzenfreunde Bietigheim-Bissingen';
 const fullTitle = appendSiteName ? `${title} - ${name}` : title;
 const shareImage = new URL('/share.jpg', Astro.site);
@@ -98,6 +103,7 @@ const organization = logo && {
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={favicon.src} type="image/webp" />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
     <link
       rel="preload"
       href={manropeUrl}
@@ -117,7 +123,17 @@ const organization = logo && {
         const root = document.documentElement;
         try {
           const theme = localStorage.getItem('theme_override');
-          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+          if (theme === 'light' || theme === 'dark') {
+            root.dataset.theme = theme;
+            const metas = document.querySelectorAll('meta[name="theme-color"]');
+            const color = [...metas].find((meta) =>
+              meta.media.includes(theme),
+            )?.content;
+            for (const meta of metas) {
+              meta.dataset.auto = meta.content;
+              if (color) meta.content = color;
+            }
+          }
         } catch {}
         root.classList.add('js');
       })();

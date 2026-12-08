@@ -36,7 +36,6 @@
   gap: 2rem clamp(2rem, 5vw, 4rem);
 }
 .news__title {
-  font-size: 1.4rem;
   margin-bottom: 1rem;
 }
 .contact-grid {
@@ -106,11 +105,11 @@
 .leaf__m {
   background: var(--brand);
   color: var(--on-brand);
-  font: 600 0.75rem/1 var(--font-body);
+  font: 600 var(--fs-xs)/1 var(--font-body);
   padding: 0.3rem 0 0.25rem;
 }
 .leaf__d {
-  font: var(--head-weight) 1.45rem / 1 var(--font-head);
+  font: var(--head-weight) var(--fs-xl) / 1 var(--font-head);
   padding: 0.35rem 0 0.4rem;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -182,11 +181,11 @@ a.steps-ic__dot:focus-visible {
 }
 .agenda__title {
   margin: 0 0 0.15rem;
-  font: 600 1.0625rem/1.35 var(--font-body);
+  font: 600 var(--fs-body)/1.35 var(--font-body);
 }
 .agenda p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .agenda p + p {
   margin-top: 0;
@@ -207,12 +206,12 @@ a.steps-ic__dot:focus-visible {
   grid-template-columns: 1fr;
 }
 .news-list time {
-  font-size: 0.875rem;
+  font-size: var(--fs-s);
   color: var(--muted);
 }
 .news-list h4 {
   margin: 0.15rem 0 0.3rem;
-  font: var(--head-weight) 1.2rem / 1.25 var(--font-head);
+  font: var(--head-weight) var(--fs-lead) / 1.25 var(--font-head);
 }
 .news-list h4 a {
   color: var(--ink);
@@ -237,7 +236,7 @@ a.steps-ic__dot:focus-visible {
 }
 .news-list p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .news-list__img {
   aspect-ratio: 3 / 2;
@@ -307,7 +306,7 @@ a.steps-ic__dot:focus-visible {
   margin-bottom: 0.9rem;
 }
 .tasks h3 {
-  font-size: 1.2rem;
+  font-size: var(--fs-lead);
   margin-bottom: 0.3rem;
 }
 .tasks h3 a {
@@ -323,7 +322,7 @@ a.steps-ic__dot:focus-visible {
 }
 .tasks p {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: var(--fs-m);
 }
 .tasks li:has(h3 a:focus-visible) {
   outline: 3px solid var(--focus);
