@@ -64,6 +64,12 @@ export const contact = {
   map: 'https://www.openstreetmap.org/search?query=Im%20Vogelsang%2011%2C%2074372%20Sersheim',
 };
 
+export const adoption = {
+  name: 'Iris Alberti',
+  phone: '01763 1325306',
+  tel: 'tel:+4917631325306',
+};
+
 export const external = {
   instagram: 'https://www.instagram.com/katzenfreunde_bietigheim/',
   facebook: 'https://www.facebook.com/katzenfreundebibi/',

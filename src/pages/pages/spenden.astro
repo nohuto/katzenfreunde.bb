@@ -17,7 +17,6 @@ import {
   title="Helfen"
   description="Spenden, Mitgliedschaft, Pflegestelle oder Sachspenden: So unterstützen Sie die Katzenfreunde Bietigheim-Bissingen."
   page="helfen"
-  path="/pages/spenden.html"
 >
   <div class="page-head wrap help">
     <div>
@@ -92,7 +91,7 @@ import {
                 <dd>
                   {bank.name.replace(' V.', '\u00A0V.')}
                   <button
-                    class="util util--sm copy"
+                    class="copy"
                     type="button"
                     data-copy={bank.name}
                     data-what="Empfänger"
@@ -110,7 +109,7 @@ import {
                 <dd>
                   <span class="slip__iban num">{ibanGroups(bank.iban)}</span>
                   <button
-                    class="util util--sm copy"
+                    class="copy"
                     type="button"
                     data-copy={bank.iban}
                     data-what="IBAN"
@@ -128,7 +127,7 @@ import {
                 <dd class="num">
                   {bank.bic}
                   <button
-                    class="util util--sm copy"
+                    class="copy"
                     type="button"
                     data-copy={bank.bic}
                     data-what="BIC"
@@ -311,7 +310,7 @@ import {
         <Photo
           name="plakat-pflegestellen"
           widths={[480, 800]}
-          sizes="(max-width: 47.99rem) 60vw, 14rem"
+          sizes="14rem"
           alt="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"
           class="duo__poster"
           zoom

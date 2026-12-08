@@ -11,6 +11,8 @@
 }
 .a-info__grid {
   display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 1.25rem;
 }
 
 .a-intro {
@@ -24,7 +26,6 @@
 }
 .facts {
   margin-top: 2rem;
-  border-top: 1px solid var(--line);
   max-width: 52rem;
   color: var(--muted);
 }
@@ -54,11 +55,9 @@
   align-items: center;
   gap: 0.4rem;
   min-height: var(--touch);
+  font-weight: 600;
 }
 @media (max-width: 63.99rem) {
-  .a-info__grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -67,7 +66,6 @@
   .a-info {
     margin-top: -2rem;
   }
-  .a-info__grid,
   .a-intro,
   .news {
     grid-template-columns: 1fr;
@@ -76,11 +74,6 @@
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
-}
-.a-info__grid {
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 1.25rem;
-  align-items: stretch;
 }
 
 .stack-av {
@@ -180,17 +173,12 @@ a.steps-ic__dot:focus-visible {
 .agenda {
   list-style: none;
   display: grid;
-  gap: 0;
+  gap: 1.1rem;
 }
 .agenda li {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
-  padding: 1rem 0;
-  border-bottom: 1px dashed var(--line-strong);
-}
-.agenda li:first-child {
-  padding-top: 0;
 }
 .agenda__title {
   margin: 0 0 0.15rem;
@@ -206,6 +194,7 @@ a.steps-ic__dot:focus-visible {
 .news-list {
   list-style: none;
   display: grid;
+  gap: 1.1rem;
 }
 .news-list li {
   position: relative;
@@ -213,11 +202,6 @@ a.steps-ic__dot:focus-visible {
   grid-template-columns: 1fr 7.5rem;
   gap: 1.25rem;
   align-items: start;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.news-list li:first-child {
-  padding-top: 0;
 }
 .news-list li:not(:has(.photo)) {
   grid-template-columns: 1fr;
@@ -262,9 +246,6 @@ a.steps-ic__dot:focus-visible {
 }
 .news__more {
   margin-top: 0.5rem;
-}
-.contact-grid a {
-  font-weight: 600;
 }
 @media (max-width: 63.99rem) {
   .a-info__grid {
@@ -311,13 +292,6 @@ a.steps-ic__dot:focus-visible {
     gap: 1rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .stack-av .photo {
-    transition-property: transform, opacity;
-    transition-duration: var(--t);
-    transition-timing-function: ease-out;
-  }
-}
 .tasks {
   list-style: none;
   display: grid;
@@ -355,20 +329,6 @@ a.steps-ic__dot:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
   border-radius: var(--radius-l);
-}
-
-:is(.agenda, .news-list) {
-  display: grid;
-  gap: 1.1rem;
-  border: 0;
-}
-:is(.agenda li, .news-list li) {
-  padding-block: 0;
-  border: 0;
-}
-.facts {
-  border: 0;
-  padding-top: 0;
 }
 @media (max-width: 63.99rem) {
   .tasks {

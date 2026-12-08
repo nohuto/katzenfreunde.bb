@@ -1,14 +1,13 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { contact, routes } from '../../data/site';
+import { adoption, contact, routes } from '../../data/site';
 ---
 
 <Site
   title="Kontakt"
   description="Telefon, WhatsApp, E-Mail und Ansprechpartner der Katzenfreunde Bietigheim-Bissingen."
   page="kontakt"
-  path="/pages/kontakt.html"
 >
   <div class="page-head wrap">
     <h1>Kontakt</h1>
@@ -42,7 +41,7 @@ import { contact, routes } from '../../data/site';
       <h2 id="t-people">Ansprechpartnerinnen und Ansprechpartner</h2>
       <ul class="badges">
         <li class="badge">
-          <h3 class="badge__name">Jutta Framenau</h3>
+          <h3>Jutta Framenau</h3>
           <p class="badge__role">Vorsitzende</p>
           <div class="badge__ways">
             <a class="num" href={contact.tel}>
@@ -60,19 +59,19 @@ import { contact, routes } from '../../data/site';
           </div>
         </li>
         <li class="badge">
-          <h3 class="badge__name">Iris Alberti</h3>
+          <h3>{adoption.name}</h3>
           <p class="badge__role">
             Stellvertretende Vorsitzende, Katzenvermittlung
           </p>
           <div class="badge__ways">
-            <a class="num" href="tel:+4917631325306">
+            <a class="num" href={adoption.tel}>
               <Icon name="phone" />
-              01763 1325306
+              {adoption.phone}
             </a>
           </div>
         </li>
         <li class="badge">
-          <h3 class="badge__name">Marlis Kälber</h3>
+          <h3>Marlis Kälber</h3>
           <p class="badge__role">Finanzen</p>
           <div class="badge__ways">
             <a class="mail" href={contact.mailHref}>
@@ -82,7 +81,7 @@ import { contact, routes } from '../../data/site';
           </div>
         </li>
         <li class="badge">
-          <h3 class="badge__name">Anni Kallert</h3>
+          <h3>Anni Kallert</h3>
           <p class="badge__role">Schriftführerin, soziale Medien</p>
           <div class="badge__ways">
             <a class="mail" href={contact.mailHref}>
@@ -92,7 +91,7 @@ import { contact, routes } from '../../data/site';
           </div>
         </li>
         <li class="badge">
-          <h3 class="badge__name">N.&nbsp;B.</h3>
+          <h3>N.&nbsp;B.</h3>
           <p class="badge__role">Webentwicklung</p>
           <div class="badge__ways">
             <a class="mail" href="mailto:katzenfreunde@noverse.dev">
@@ -126,7 +125,7 @@ import { contact, routes } from '../../data/site';
         <h2 class="h-small">Sie möchten uns besuchen?</h2>
         <p>
           Unsere Katzen leben in Pflegestellen. Wenn Sie eine Katze kennenlernen
-          möchten, vereinbaren Sie bitte einen Termin mit Iris Alberti.
+          möchten, vereinbaren Sie bitte einen Termin mit {adoption.name}.
         </p>
         <a class="go" href={routes.vermittlung}>
           <span>Katzen, die ein Zuhause suchen</span>

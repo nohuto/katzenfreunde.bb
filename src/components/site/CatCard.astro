@@ -26,7 +26,7 @@ const inquiry = cat.inquiry ?? {
   <Photo
     name={cat.photo}
     widths={[480, 800, 1200]}
-    sizes="(max-width: 63.99rem) 100vw, 600px"
+    sizes="(max-width: 63.99rem) 100vw, (max-width: 76rem) calc(50vw - 3.25rem), 556px"
     alt={cat.alt}
     class="profile__photo"
     eager={eager}
@@ -36,7 +36,7 @@ const inquiry = cat.inquiry ?? {
     {hasText && (
       <>
         <h3>{cat.name}</h3>
-        <div class="profile__text">
+        <div>
           {cat.paragraphs!.map((paragraph) => (
             <p>{paragraph}</p>
           ))}

@@ -9,12 +9,15 @@ import { contact, routes } from '../../data/site';
   title="Katze gefunden?"
   description="Sie haben eine Katze gefunden, die verletzt oder in Not ist? Hier erfahren Sie, wen Sie anrufen und was Sie jetzt tun können."
   page="gefunden"
-  path="/pages/katze-gefunden.html"
 >
   <div>
     <Photo
       name="stock-katze-draussen"
       widths={[640, 800]}
+      wide={{
+        name: 'stock-katze-draussen-breit',
+        widths: [1024, 1440, 1920],
+      }}
       class="found-hero__img"
       eager
     />

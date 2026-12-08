@@ -5,7 +5,7 @@ import CatCard from '../../components/site/CatCard.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { getImage } from 'astro:assets';
 import { photo } from '../../data/photos';
-import { contact, routes } from '../../data/site';
+import { adoption, contact, routes } from '../../data/site';
 import { cats } from '../../data/cats';
 const poster = await getImage({
   src: photo('plakat-pflegestellen'),
@@ -17,10 +17,8 @@ const poster = await getImage({
 
 <Site
   title="Vermittlung"
-  appendSiteName={false}
   description="Lola und zwei Katzenpaare suchen ein Zuhause. Lernen Sie die Katzen kennen und erfahren Sie mehr über die Vermittlung, Schutzgebühren und Formulare."
   page="vermittlung"
-  path="/pages/vermittlung.html"
 >
   <div data-art class="page-head">
     <div class="wrap page-head__grid">
@@ -33,15 +31,12 @@ const poster = await getImage({
       </div>
       <aside class="panel person" aria-label="Ansprechpartnerin">
         <p class="person__role">Ihre Ansprechpartnerin für die Vermittlung</p>
-        <p class="person__name">Iris Alberti</p>
-        <a class="tel tel--l" href="tel:+4917631325306">
+        <p class="person__name">{adoption.name}</p>
+        <a class="tel tel--l" href={adoption.tel}>
           <Icon name="phone" />
-          <span class="num">01763 1325306</span>
+          <span class="num">{adoption.phone}</span>
         </a>
-        <a
-          class="mail"
-          href="mailto:info@katzenfreunde-bietigheim-bissingen.de?subject=Katzenvermittlung"
-        >
+        <a class="mail" href={`${contact.mailHref}?subject=Katzenvermittlung`}>
           <Icon name="envelope-simple" />
           <span class="mail__addr">{contact.mail}</span>
         </a>
@@ -96,7 +91,7 @@ const poster = await getImage({
           </span>
           <h3>Kontakt aufnehmen</h3>
           <p>
-            Rufen Sie Iris Alberti an oder schreiben Sie uns eine E-Mail mit
+            Rufen Sie {adoption.name} an oder schreiben Sie uns eine E-Mail mit
             Ihrer Telefonnummer.
           </p>
         </li>
@@ -246,20 +241,20 @@ const poster = await getImage({
           </li>
         </ul>
         <div class="btn-row">
-          <a class="btn" href="tel:+4917631325306">
+          <a class="btn" href={adoption.tel}>
             <Icon name="phone" />
-            Iris Alberti anrufen
+            {adoption.name} anrufen
           </a>
           <a
             class="btn btn--soft"
-            href="mailto:info@katzenfreunde-bietigheim-bissingen.de?subject=Pflegestelle"
+            href={`${contact.mailHref}?subject=Pflegestelle`}
           >
             <Icon name="envelope-simple" />
             <span class="mail__addr">{contact.mail}</span>
           </a>
         </div>
       </div>
-      <figure class="pinned pinned--flat">
+      <figure class="pinned">
         <a
           href={poster.src}
           data-zoom="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"

@@ -1,6 +1,5 @@
 import { initArt } from './art';
 import { initCopy } from './clipboard';
-import { initGalleries } from './gallery';
 import { initCounts, initDates } from './lists';
 import { initMenu } from './menu';
 import { initProfiles } from './profiles';
@@ -12,7 +11,6 @@ initMenu();
 initCopy();
 initDates();
 initCounts();
-initGalleries();
 initProfiles();
 initArt();
 initZoom();

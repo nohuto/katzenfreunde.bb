@@ -1,5 +1,5 @@
 .tips__img {
-  margin-block: 1.5rem;
+  margin-block: 1.25rem;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-l);
 }
@@ -25,9 +25,4 @@
 }
 .tips li + li {
   margin-top: 0.5rem;
-}
-.tips .tips__img {
-  margin-block: 1.25rem;
-  border-radius: var(--radius-l);
-  overflow: hidden;
 }

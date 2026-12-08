@@ -34,6 +34,7 @@ export function initZoom(): void {
   dialog.addEventListener('click', (event) => {
     if (event.target !== image) dialog.close();
   });
+  image.addEventListener('error', () => dialog.close());
   image.addEventListener('load', () => {
     image.style.setProperty('--w', String(image.naturalWidth));
     image.style.setProperty(

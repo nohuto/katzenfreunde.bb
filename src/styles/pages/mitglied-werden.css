@@ -2,7 +2,6 @@
   list-style: none;
   counter-reset: step;
   display: grid;
-  gap: 0;
   max-width: 46rem;
 }
 .steps li {

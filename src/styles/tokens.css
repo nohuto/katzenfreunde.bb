@@ -2,6 +2,7 @@
   color-scheme: light dark;
   --font-body: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
   --font-head: 'Fraunces', Georgia, serif;
+  --body-weight: 450;
   --head-weight: 600;
   --head-lh: 1.12;
   --wrap: 76rem;

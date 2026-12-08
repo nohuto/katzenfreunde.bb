@@ -62,6 +62,7 @@ const files: Record<string, string> = {
   'stock-schlafende-katze': 'stock/schlafende-katze.jpg',
   'stock-banner-breit': 'stock/schlafende-katze-breit.jpg',
   'stock-katze-draussen': 'stock/streunerkatze-nafplio.jpg',
+  'stock-katze-draussen-breit': 'stock/streunerkatze-nafplio-breit.jpg',
 };
 
 export function photo(name: string): ImageMetadata {

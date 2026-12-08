@@ -2,7 +2,6 @@ svg.i {
   width: 1.25em;
   height: 1.25em;
   flex: none;
-  fill: currentColor;
 }
 .mail {
   overflow-wrap: anywhere;
@@ -26,20 +25,21 @@ svg.i {
 }
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  font: 600 1rem/1.2 var(--font-body);
+  min-height: var(--touch);
+  padding: 0.3rem 0.1rem 0.6rem;
+  border-radius: 0;
+  font: 650 1rem/1.2 var(--font-body);
   text-decoration: none;
-  transition:
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out;
 }
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
 }
 .photo {
   position: relative;
@@ -53,10 +53,12 @@ svg.i {
   object-fit: cover;
 }
 .info {
-  background: var(--surface);
-  border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.4rem 1.5rem 1.25rem;
+  border-radius: var(--radius-l);
+  box-shadow: var(--lift);
 }
 .info h2 {
   line-height: calc(var(--head-lh) + 0.08);
@@ -69,8 +71,7 @@ svg.i {
   color: var(--muted);
 }
 .page-head {
-  padding-block: clamp(2.25rem, 1.5rem + 3vw, 4rem)
-    clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  padding-top: clamp(2.25rem, 1.5rem + 3vw, 4rem);
 }
 .page-head__grid {
   display: grid;
@@ -85,15 +86,16 @@ svg.i {
   min-width: 0;
 }
 .docs {
+  list-style: none;
+  display: grid;
   grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
 }
 @media (max-width: 47.99rem) {
   .page-head__grid,
   .docs {
     grid-template-columns: 1fr;
-  }
-  .page-head {
-    padding-bottom: 1.5rem;
   }
 }
 
@@ -103,13 +105,11 @@ svg.i {
   gap: 0.45rem;
   min-height: var(--touch);
   font-weight: 600;
-  color: var(--brand);
   text-decoration: none;
 }
 .go span {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 }
 .go:hover span {
@@ -119,12 +119,6 @@ svg.i {
   width: 1.05em;
   height: 1.05em;
   flex: none;
-}
-.info {
-  border-radius: var(--radius-l);
-  box-shadow: var(--lift);
-  gap: 0.75rem;
-  padding: 1.4rem 1.5rem 1.25rem;
 }
 .info > .go {
   margin-top: auto;
@@ -188,10 +182,8 @@ svg.i {
 .toc ul {
   list-style: none;
   display: flex;
+  flex-wrap: wrap;
   gap: 0 1.75rem;
-  border-bottom: 1px solid var(--line);
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .toc a {
   position: relative;
@@ -210,14 +202,11 @@ svg.i {
   right: 0;
   bottom: -1px;
   height: 3px;
-  transform-origin: left;
+  background: color-mix(in srgb, var(--brand) 28%, transparent);
 }
 .toc a:hover::after,
 .toc a:focus-visible::after {
-  transform: scaleX(1);
-}
-.page-head {
-  padding-bottom: 0;
+  background: var(--brand);
 }
 @media (max-width: 63.99rem) {
   .hot {
@@ -233,24 +222,18 @@ svg.i {
   }
   .toc ul {
     gap: 0 1.25rem;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn,
-  .go svg,
-  .toc a::after {
-    transition-property: transform, opacity;
+  .go svg {
+    transition-property: color, transform, opacity;
     transition-duration: var(--t);
     transition-timing-function: ease-out;
   }
   .btn:active {
     transform: scale(0.97);
     transition-duration: var(--t-fast);
-  }
-  .toc a::after {
-    transition-duration: var(--t);
   }
   @media (hover: hover) {
     .go:hover svg {
@@ -311,14 +294,9 @@ svg.i {
   min-height: var(--touch);
   color: inherit;
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 }
 .tel:hover {
   color: inherit;
-  text-decoration-color: currentColor;
 }
 .tel svg {
   width: 1.1em;
@@ -337,9 +315,6 @@ svg.i {
   width: 1.35rem;
   height: 1.35rem;
 }
-.tel--hero {
-  color: var(--ink);
-}
 .tel--hero .num {
   font: var(--head-weight) clamp(2.4rem, 1.6rem + 3vw, 3.75rem) / 1
     var(--font-head);
@@ -348,9 +323,6 @@ svg.i {
   width: 1.75rem;
   height: 1.75rem;
   color: var(--brand);
-}
-.hot .tel {
-  color: var(--on-band);
 }
 .art {
   position: absolute;
@@ -375,12 +347,6 @@ svg.i {
 .section--quiet {
   padding-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
-.docs {
-  list-style: none;
-  display: grid;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-}
 .docs a {
   display: inline-flex;
   align-items: flex-start;
@@ -400,7 +366,6 @@ svg.i {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 .docs a:hover b {
@@ -448,31 +413,9 @@ svg.i {
   opacity: 0.85;
   font-size: 0.9375rem;
 }
-.toc ul {
-  flex-wrap: wrap;
-  border: 0;
-  overflow: visible;
-  margin-inline: 0;
-  padding-inline: 0;
-}
 .cta-row p a {
   overflow-wrap: anywhere;
   font-weight: 600;
-}
-.btn {
-  position: relative;
-  min-height: var(--touch);
-  padding: 0.3rem 0.1rem 0.6rem;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: none;
-  color: var(--brand);
-  font-weight: 650;
-}
-.btn:hover {
-  background: none;
-  color: var(--brand-hover);
 }
 .btn::after {
   content: '';
@@ -489,14 +432,9 @@ svg.i {
 .btn:hover::after {
   opacity: 1;
 }
-:is(.btn--soft) {
+.btn--soft,
+.btn--soft:hover {
   color: var(--ink);
-}
-:is(.btn--soft):hover {
-  color: var(--ink);
-}
-.btn-row {
-  gap: 0.5rem 1.75rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .btn::after {
@@ -544,12 +482,9 @@ svg.i {
   color: var(--muted);
   font-size: 0.8125rem;
 }
-.toc a::after {
-  transform: none;
-  background: color-mix(in srgb, var(--brand) 28%, transparent);
-}
 @media (prefers-reduced-motion: no-preference) {
-  :is(a, .go span) {
+  a,
+  .go span {
     transition:
       color var(--t) ease-out,
       text-decoration-color var(--t) ease-out;
@@ -576,29 +511,6 @@ svg.i {
   visibility: hidden;
   color: var(--brand);
 }
-.gallery__nav,
-.gallery__count,
-.zoom,
-.zoom-view__close {
-  background: light-dark(rgb(255 255 255 / 0.62), rgb(22 26 20 / 0.62));
-  color: var(--ink);
-}
-@supports (backdrop-filter: blur(1px)) {
-  .gallery__nav,
-  .gallery__count,
-  .zoom,
-  .zoom-view__close {
-    backdrop-filter: blur(12px) saturate(1.2);
-  }
-}
-@supports not (backdrop-filter: blur(1px)) {
-  .gallery__nav,
-  .gallery__count,
-  .zoom,
-  .zoom-view__close {
-    background: light-dark(rgb(255 255 255 / 0.92), rgb(22 26 20 / 0.92));
-  }
-}
 .zoom,
 .zoom-view__close {
   display: grid;
@@ -608,6 +520,20 @@ svg.i {
   padding: 0;
   border: 0;
   border-radius: 50%;
+  background: light-dark(rgb(255 255 255 / 0.62), rgb(22 26 20 / 0.62));
+  color: var(--ink);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .zoom,
+  .zoom-view__close {
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .zoom,
+  .zoom-view__close {
+    background: light-dark(rgb(255 255 255 / 0.92), rgb(22 26 20 / 0.92));
+  }
 }
 .zoom {
   position: absolute;
@@ -631,7 +557,7 @@ svg.i {
   .zoom {
     opacity: 0;
   }
-  :is(figure, .gallery):is(:hover, :focus-within) .zoom {
+  figure:is(:hover, :focus-within) .zoom {
     opacity: 1;
   }
 }
@@ -647,6 +573,13 @@ svg.i {
     height: auto;
     border-radius: 0;
     opacity: 0;
+  }
+  .zoom:focus-visible {
+    opacity: 1;
+    background: none;
+    color: transparent;
+    backdrop-filter: none;
+    outline-offset: -3px;
   }
 }
 .zoom-view {

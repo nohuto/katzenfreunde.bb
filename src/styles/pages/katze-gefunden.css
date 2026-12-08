@@ -7,13 +7,11 @@
 }
 .found-hero__over {
   position: relative;
+  max-width: calc(52rem + 2 * var(--gutter));
   margin-top: clamp(-5rem, -6vw, -2.5rem);
 }
 .sos {
   max-width: 30rem;
-}
-.found-hero__over {
-  max-width: calc(52rem + 2 * var(--gutter));
 }
 .sos .tel {
   margin-block: 0.25rem;
@@ -40,7 +38,7 @@
 .fold > summary::-webkit-details-marker {
   display: none;
 }
-.fold__ic {
+.fold .fold__ic {
   width: 1.6rem;
   height: 1.6rem;
   color: var(--brand);
@@ -52,11 +50,11 @@
 .fold__t small {
   display: block;
   margin-top: 0.15rem;
-  font-weight: 450;
+  font-weight: var(--body-weight);
   font-size: 0.9375rem;
   color: var(--muted);
 }
-.fold__chev {
+.fold .fold__chev {
   width: 1.25rem;
   height: 1.25rem;
   color: var(--muted);
@@ -106,9 +104,6 @@
   .fold__body {
     padding-left: 1.25rem;
   }
-}
-.fold--urgent .fold__t {
-  color: var(--on-band);
 }
 
 .fold__steps {

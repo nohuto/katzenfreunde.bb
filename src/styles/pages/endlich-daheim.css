@@ -23,11 +23,8 @@
   border-radius: 2px;
   background: var(--tint);
 }
-:is(.snap__photos--2, .snap__photos--3) .snap__img {
-  aspect-ratio: 1;
-}
 .snap h2 {
-  margin: 0.9rem 0.25rem 0.35rem;
+  margin: 0.4rem 0 0.35rem;
   font-size: 1.35rem;
 }
 .snap__report {
@@ -53,17 +50,8 @@
     0 1px 2px rgb(0 0 0 / 0.08),
     0 10px 22px -16px rgb(0 0 0 / 0.35);
 }
-.album .snap__img {
-  aspect-ratio: auto;
-}
-.album .snap__img img {
-  height: auto;
-}
 .album .snap__text {
   padding: 0.9rem 0.15rem 0;
-}
-.album .snap h2 {
-  margin: 0 0 0.35rem;
 }
 .more-photos {
   margin-top: 0.5rem;
@@ -79,7 +67,4 @@
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-m);
   background: var(--tint);
-}
-.album .snap__text h2 {
-  margin-top: 0.4rem;
 }

@@ -12,7 +12,6 @@ export function initProfiles(): void {
       const gap = parseFloat(style.columnGap);
       list.classList.toggle('profiles--masonry', multipleColumns);
 
-      // One-pixel grid rows let each card follow the shortest column.
       const spans = cards.map((card) =>
         Math.ceil(card.getBoundingClientRect().height + gap),
       );

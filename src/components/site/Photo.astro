@@ -12,6 +12,7 @@ interface Props {
   eager?: boolean;
   tag?: 'figure' | 'div';
   zoom?: boolean;
+  wide?: { name: string; widths: number[] };
 }
 
 const {
@@ -23,21 +24,26 @@ const {
   eager = false,
   tag: Tag = 'figure',
   zoom = false,
+  wide,
 } = Astro.props;
 const src = photo(name);
 const top = Math.max(...widths);
 const height = Math.round((src.height / src.width) * top);
-const [avif, webp] = await Promise.all(
-  (['avif', 'webp'] as const).map((format) =>
-    getImage({
-      src,
-      widths,
-      sizes,
-      format,
-      quality: format === 'avif' ? 58 : 82,
-    }),
-  ),
-);
+const formats = ['avif', 'webp'] as const;
+const variants = (source: typeof src, list: number[]) =>
+  Promise.all(
+    formats.map((format) =>
+      getImage({
+        src: source,
+        widths: list,
+        sizes,
+        format,
+        quality: format === 'avif' ? 58 : 82,
+      }),
+    ),
+  );
+const [avif, webp] = await variants(src, widths);
+const wideSets = wide ? await variants(photo(wide.name), wide.widths) : [];
 const fallback = await getImage({
   src,
   width: top,
@@ -56,6 +62,14 @@ const full = zoom
 
 <Tag class:list={['photo', className]}>
   <picture>
+    {wideSets.map((set, i) => (
+      <source
+        media="(min-width: 48rem)"
+        type={`image/${formats[i]}`}
+        srcset={set.srcSet.attribute}
+        sizes={sizes}
+      />
+    ))}
     <source type="image/avif" srcset={avif!.srcSet.attribute} sizes={sizes} />
     <img
       src={fallback.src}

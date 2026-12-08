@@ -6,7 +6,7 @@ import ZoomView from '../components/site/ZoomView.astro';
 import faviconSource from '../image-sources/assets/katzenfreunde-circle.png';
 import manropeUrl from '../fonts/Manrope-latin.woff2?url';
 import frauncesUrl from '../fonts/Fraunces-600-latin.woff2?url';
-import { contact, external } from '../data/site';
+import { contact, external, routes } from '../data/site';
 import { inlineJson } from '../lib/inline-json';
 import type { PageKey } from '../data/site';
 import '../styles/site.css';
@@ -16,7 +16,6 @@ interface Props {
   appendSiteName?: boolean;
   description: string;
   page: PageKey | null;
-  path: string;
   noindex?: boolean;
 }
 
@@ -25,10 +24,9 @@ const {
   appendSiteName = true,
   description,
   page,
-  path,
   noindex = false,
 } = Astro.props;
-const canonical = new URL(path, Astro.site);
+const canonical = page ? new URL(routes[page], Astro.site) : undefined;
 const favicon = await getImage({
   src: faviconSource,
   width: 64,
@@ -138,7 +136,7 @@ const organization = logo && {
     </main>
     <Footer />
     <ZoomView />
-    <p class="sr-only" role="status" aria-atomic="true" data-live-region></p>
+    <p class="sr-only" role="status" data-live-region></p>
     <script>
       import '../scripts/site';
     </script>

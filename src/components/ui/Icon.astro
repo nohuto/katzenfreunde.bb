@@ -7,47 +7,44 @@ const brands = import.meta.glob<string>('../../icons/si-*.svg', {
   eager: true,
 });
 
-const supported = [
-  'arrow-right',
-  'arrow-up-right',
-  'arrows-in',
-  'arrows-out',
-  'baby',
-  'bank',
-  'caret-down',
-  'caret-left',
-  'caret-right',
-  'cat',
-  'check',
-  'circle-half',
-  'copy',
-  'download-simple',
-  'envelope-simple',
-  'facebook-logo',
-  'file-pdf',
-  'first-aid',
-  'hand-coins',
-  'heart',
-  'house-line',
-  'info',
-  'instagram-logo',
-  'list',
-  'moon',
-  'package',
-  'paw-print',
-  'phone',
-  'printer',
-  'shield-check',
-  'si-paypal',
-  'stethoscope',
-  'sun',
-  'users-three',
-  'warning-circle',
-  'whatsapp-logo',
-  'x',
-] as const;
-
-export type IconName = (typeof supported)[number];
+type IconName =
+  | 'arrow-right'
+  | 'arrow-up-right'
+  | 'arrows-in'
+  | 'arrows-out'
+  | 'baby'
+  | 'bank'
+  | 'caret-down'
+  | 'caret-left'
+  | 'caret-right'
+  | 'cat'
+  | 'check'
+  | 'circle-half'
+  | 'copy'
+  | 'download-simple'
+  | 'envelope-simple'
+  | 'facebook-logo'
+  | 'file-pdf'
+  | 'first-aid'
+  | 'hand-coins'
+  | 'heart'
+  | 'house-line'
+  | 'info'
+  | 'instagram-logo'
+  | 'list'
+  | 'moon'
+  | 'package'
+  | 'paw-print'
+  | 'phone'
+  | 'printer'
+  | 'shield-check'
+  | 'si-paypal'
+  | 'stethoscope'
+  | 'sun'
+  | 'users-three'
+  | 'warning-circle'
+  | 'whatsapp-logo'
+  | 'x';
 
 interface Props {
   name: IconName;

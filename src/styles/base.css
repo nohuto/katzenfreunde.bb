@@ -19,7 +19,7 @@ body {
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
-  font: 450 1.0625rem / 1.65 var(--font-body);
+  font: var(--body-weight) 1.0625rem / 1.65 var(--font-body);
   color: var(--ink);
   background: var(--paper);
   -webkit-tap-highlight-color: transparent;
@@ -42,7 +42,6 @@ h3 {
   line-height: var(--head-lh);
   text-wrap: balance;
   margin: 0;
-  color: var(--ink);
 }
 h1 {
   font-size: clamp(2.125rem, 1.45rem + 2.7vw, 3.5rem);
@@ -105,6 +104,7 @@ a:hover {
   padding-inline: var(--gutter);
 }
 .lead {
+  max-width: 52rem;
   hyphens: manual;
   font-size: 1.1875rem;
   line-height: 1.6;
@@ -167,12 +167,6 @@ label:has(> input) input {
 [data-art] {
   position: relative;
   isolation: isolate;
-}
-h2 {
-  text-wrap: balance;
-}
-.lead {
-  max-width: 52rem;
 }
 .lead--wide {
   max-width: 64rem;

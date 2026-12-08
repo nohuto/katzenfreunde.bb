@@ -15,7 +15,7 @@ const parseAmount = (raw: string) => {
     .replace(',', '.');
   if (!/^\d{1,6}(\.\d{1,2})?$/.test(clean)) return null;
   const value = Number(clean);
-  return value >= 1 ? value : null;
+  return value > 0 ? value : null;
 };
 
 const epc = (amount: number | null) =>
@@ -51,8 +51,7 @@ function initGiroCode(give: HTMLElement) {
     for (const el of tiers) el.classList.toggle('is-on', el === tier);
   };
 
-  const drawCode = async (amount: number | null) => {
-    const mine = ++request;
+  const drawCode = async (amount: number | null, mine: number) => {
     if (!amount) {
       qr.innerHTML = blank;
       return;
@@ -89,7 +88,8 @@ function initGiroCode(give: HTMLElement) {
     if (error) error.hidden = !invalid;
     markTier(amount);
     clearTimeout(timer);
-    timer = setTimeout(() => void drawCode(amount), QR_DELAY_MS);
+    const mine = ++request;
+    timer = setTimeout(() => void drawCode(amount, mine), QR_DELAY_MS);
   });
   input.addEventListener('blur', () => {
     const amount = parseAmount(input.value);
@@ -119,7 +119,7 @@ function initTip(tip: HTMLElement) {
     if (event.newState === 'open') place();
     else byHover = false;
   });
-  addEventListener('scroll', () => isOpen() && place(), { passive: true });
+  addEventListener('scroll', () => isOpen() && place());
   addEventListener('resize', () => isOpen() && place());
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   let byHover = false;
@@ -142,6 +142,7 @@ function initTip(tip: HTMLElement) {
     button.addEventListener('click', (event) => {
       if (!byHover) return;
       event.preventDefault();
+      clearTimeout(closer);
       byHover = false;
     });
 }
