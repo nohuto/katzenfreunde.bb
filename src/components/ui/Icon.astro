@@ -15,8 +15,6 @@ type IconName =
   | 'baby'
   | 'bank'
   | 'caret-down'
-  | 'caret-left'
-  | 'caret-right'
   | 'cat'
   | 'check'
   | 'circle-half'
@@ -67,9 +65,10 @@ const source =
   ));
 
 const dimensions = size ? ` width="${size}" height="${size}"` : '';
+const classes = name.startsWith('arrow-') ? `${className} ${name}` : className;
 const markup = source.replace(
   '<svg ',
-  `<svg class="${className}"${dimensions} aria-hidden="true" focusable="false" `,
+  `<svg class="${classes}"${dimensions} aria-hidden="true" focusable="false" `,
 );
 ---
 

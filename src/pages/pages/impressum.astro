@@ -1,6 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { contact } from '../../data/site';
+import { board, contact } from '../../data/site';
 ---
 
 <Site
@@ -46,12 +46,14 @@ import { contact } from '../../data/site';
       </p>
       <h3>Vertretungsberechtigter Vorstand</h3>
       <p>
-        Jutta Framenau (Vorsitzende), Iris Alberti (stellvertretende
-        Vorsitzende) und Marlis Kälber (Finanzen), erreichbar unter der oben
+        {board.chair} (Vorsitzende), {board.deputy} (stellvertretende
+        Vorsitzende) und {board.treasurer} (Finanzen), erreichbar unter der oben
         genannten Anschrift.
       </p>
       <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-      <p>Jutta Framenau, Iris Alberti und Marlis Kälber, Anschrift wie oben.</p>
+      <p>
+        {board.chair}, {board.deputy} und {board.treasurer}, Anschrift wie oben.
+      </p>
     </section>
     <section aria-labelledby="t-haftung">
       <h2 id="t-haftung">Haftungsausschluss</h2>

@@ -1,8 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Photo from '../../components/site/Photo.astro';
+import CopyButton from '../../components/ui/CopyButton.astro';
 import Icon from '../../components/ui/Icon.astro';
-import girocode from '../../assets/girocode-frei.svg';
 import {
   bank,
   contact,
@@ -90,54 +90,21 @@ import {
                 <dt>Empfänger</dt>
                 <dd>
                   {bank.name.replace(' V.', '\u00A0V.')}
-                  <button
-                    class="copy"
-                    type="button"
-                    data-copy={bank.name}
-                    data-what="Empfänger"
-                  >
-                    <Icon name="copy" class="i copy__copy" />
-                    <Icon name="check" class="i copy__done" />
-                    <span class="sr-only" data-copy-label>
-                      Empfänger kopieren
-                    </span>
-                  </button>
+                  <CopyButton label="Empfänger" value={bank.name} />
                 </dd>
               </div>
               <div class="slip__f slip__f--wide">
                 <dt>IBAN</dt>
                 <dd>
                   <span class="slip__iban num">{ibanGroups(bank.iban)}</span>
-                  <button
-                    class="copy"
-                    type="button"
-                    data-copy={bank.iban}
-                    data-what="IBAN"
-                  >
-                    <Icon name="copy" class="i copy__copy" />
-                    <Icon name="check" class="i copy__done" />
-                    <span class="sr-only" data-copy-label>
-                      IBAN kopieren
-                    </span>
-                  </button>
+                  <CopyButton label="IBAN" value={bank.iban} />
                 </dd>
               </div>
               <div class="slip__f">
                 <dt>BIC</dt>
                 <dd class="num">
                   {bank.bic}
-                  <button
-                    class="copy"
-                    type="button"
-                    data-copy={bank.bic}
-                    data-what="BIC"
-                  >
-                    <Icon name="copy" class="i copy__copy" />
-                    <Icon name="check" class="i copy__done" />
-                    <span class="sr-only" data-copy-label>
-                      BIC kopieren
-                    </span>
-                  </button>
+                  <CopyButton label="BIC" value={bank.bic} />
                 </dd>
               </div>
               <div class="slip__f slip__f--amount">
@@ -183,7 +150,7 @@ import {
             <div class="qr">
               <div class="qr__code" data-qr>
                 <img
-                  src={girocode.src}
+                  src="/girocode-frei.svg"
                   width="140"
                   height="140"
                   alt="GiroCode mit der Bankverbindung, ohne Betrag"

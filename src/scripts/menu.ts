@@ -21,6 +21,7 @@ export function initMenu(): void {
     for (const el of outside) el.toggleAttribute('inert', open);
     if (!open) return;
     document.querySelector<HTMLElement>(':popover-open')?.hidePopover();
+    nav.scrollTop = 0;
     nav.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
   };
   matchMedia('(min-width: 75rem)').addEventListener('change', () =>

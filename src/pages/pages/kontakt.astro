@@ -1,7 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { adoption, contact, routes } from '../../data/site';
+import { adoption, board, contact, routes } from '../../data/site';
 ---
 
 <Site
@@ -41,7 +41,7 @@ import { adoption, contact, routes } from '../../data/site';
       <h2 id="t-people">Ansprechpartnerinnen und Ansprechpartner</h2>
       <ul class="badges">
         <li class="badge">
-          <h3>Jutta Framenau</h3>
+          <h3>{board.chair}</h3>
           <p class="badge__role">Vorsitzende</p>
           <div class="badge__ways">
             <a class="num" href={contact.tel}>
@@ -59,7 +59,7 @@ import { adoption, contact, routes } from '../../data/site';
           </div>
         </li>
         <li class="badge">
-          <h3>{adoption.name}</h3>
+          <h3>{board.deputy}</h3>
           <p class="badge__role">
             Stellvertretende Vorsitzende, Katzenvermittlung
           </p>
@@ -71,7 +71,7 @@ import { adoption, contact, routes } from '../../data/site';
           </div>
         </li>
         <li class="badge">
-          <h3>Marlis Kälber</h3>
+          <h3>{board.treasurer}</h3>
           <p class="badge__role">Finanzen</p>
           <div class="badge__ways">
             <a class="mail" href={contact.mailHref}>

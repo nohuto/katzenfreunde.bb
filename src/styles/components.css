@@ -225,8 +225,7 @@ svg.i {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn,
-  .go svg {
+  .btn {
     transition-property: color, transform, opacity;
     transition-duration: var(--t);
     transition-timing-function: ease-out;
@@ -235,13 +234,22 @@ svg.i {
     transform: scale(0.97);
     transition-duration: var(--t-fast);
   }
-  @media (hover: hover) {
-    .go:hover svg {
-      transform: translateX(3px);
-    }
+  .arrow-right {
+    --arrow-offset: 3px 0;
   }
-  .go:focus-visible svg {
-    transform: translateX(3px);
+  .arrow-up-right {
+    --arrow-offset: 2px -2px;
+  }
+  :is(.go, .btn) :is(.arrow-right, .arrow-up-right) {
+    transition: translate var(--t) ease-out;
+  }
+  :is(.go, .btn):focus-visible :is(.arrow-right, .arrow-up-right) {
+    translate: var(--arrow-offset);
+  }
+  @media (hover: hover) {
+    :is(.go, .btn):hover :is(.arrow-right, .arrow-up-right) {
+      translate: var(--arrow-offset);
+    }
   }
 }
 .btn--go {
@@ -437,12 +445,6 @@ svg.i {
 @media (prefers-reduced-motion: no-preference) {
   .btn::after {
     transition: opacity var(--t) ease-out;
-  }
-  .btn svg {
-    transition: translate var(--t) ease-out;
-  }
-  .btn:hover svg {
-    translate: 3px 0;
   }
 }
 .legal h2 {

@@ -1,0 +1,13 @@
+---
+import { contact } from '../../data/site';
+---
+
+<li class="dates__empty" data-dates-empty>
+  <div>
+    Fragen Sie uns nach den nächsten Terminen unter{' '}
+    <a href={contact.tel}>{contact.phone}</a>
+  </div>
+  <template>
+    <slot />
+  </template>
+</li>

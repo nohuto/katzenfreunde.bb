@@ -21,6 +21,7 @@ export function initZoom(): void {
     )
       return;
     event.preventDefault();
+    link.focus({ preventScroll: true });
     image.src = link.href;
     image.alt =
       link.dataset.zoom ||
@@ -43,7 +44,25 @@ export function initZoom(): void {
     );
   });
   dialog.addEventListener('close', () => {
+    if (dialog.open) return;
     image.removeAttribute('src');
     image.removeAttribute('style');
+    const link = document.activeElement;
+    if (!link?.matches('a[data-zoom]')) return;
+    const revealLink = () => {
+      if (document.activeElement !== link) return;
+      const { top, bottom } = link.getBoundingClientRect();
+      const header = document.querySelector('[data-menu]');
+      if (
+        top >= innerHeight ||
+        bottom <= (header?.getBoundingClientRect().bottom ?? 0)
+      )
+        link.scrollIntoView({
+          block: 'center',
+          inline: 'nearest',
+          behavior: 'instant',
+        });
+    };
+    requestAnimationFrame(() => requestAnimationFrame(revealLink));
   });
 }

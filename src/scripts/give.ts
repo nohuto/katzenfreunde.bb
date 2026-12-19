@@ -1,4 +1,4 @@
-import { bank } from '../data/site';
+import { giroCode } from '../lib/girocode';
 
 const QR_DELAY_MS = 150;
 const TIP_CLOSE_MS = 200;
@@ -9,29 +9,13 @@ const euro = new Intl.NumberFormat('de-DE', {
 });
 
 const parseAmount = (raw: string) => {
-  const clean = raw
-    .replace(/\s|€/g, '')
-    .replace(/\.(?=\d{3}(\D|$))/g, '')
-    .replace(',', '.');
-  if (!/^\d{1,6}(\.\d{1,2})?$/.test(clean)) return null;
-  const value = Number(clean);
+  const text = raw.trim().replace(/^€|€$/, '').trim();
+  const grouped = /^[1-9]\d{0,2}\.\d{3}(,\d{1,2})?$/.test(text);
+  if (!grouped && !/^\d{1,6}([.,]\d{1,2})?$/.test(text)) return null;
+  const digits = grouped ? text.replace('.', '') : text;
+  const value = Number(digits.replace(',', '.'));
   return value > 0 ? value : null;
 };
-
-const epc = (amount: number | null) =>
-  [
-    'BCD',
-    '002',
-    '1',
-    'SCT',
-    bank.bic,
-    bank.name,
-    bank.iban,
-    amount ? `EUR${amount.toFixed(2)}` : '',
-    '',
-    '',
-    'Spende',
-  ].join('\n');
 
 function initGiroCode(give: HTMLElement) {
   const input = give.querySelector<HTMLInputElement>('#betrag-eingabe');
@@ -40,8 +24,8 @@ function initGiroCode(give: HTMLElement) {
   const error = give.querySelector<HTMLElement>('[data-amount-error]');
   const qrError = give.querySelector<HTMLElement>('[data-qr-error]');
   const hint = input?.getAttribute('aria-describedby') ?? '';
-  if (!input || !qr) return;
-  const blank = qr.innerHTML;
+  const blank = qr?.querySelector('img');
+  if (!input || !qr || !blank) return;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let request = 0;
 
@@ -52,24 +36,12 @@ function initGiroCode(give: HTMLElement) {
     for (const el of tiers) el.classList.toggle('is-on', el === tier);
   };
 
-  const drawCode = async (amount: number | null, mine: number) => {
-    if (qrError) qrError.hidden = true;
-    if (!amount) {
-      qr.innerHTML = blank;
-      return;
-    }
+  const drawCode = async (amount: number, mine: number) => {
     let svg: string;
     try {
-      const { toString } = await import('qrcode');
-      svg = await toString(epc(amount), {
-        type: 'svg',
-        errorCorrectionLevel: 'M',
-        margin: 4,
-        color: { dark: '#1c2519', light: '#ffffff' },
-      });
+      svg = await giroCode(amount);
     } catch {
       if (mine !== request) return;
-      qr.innerHTML = blank;
       if (qrError) qrError.hidden = false;
       return;
     }
@@ -80,7 +52,7 @@ function initGiroCode(give: HTMLElement) {
     );
   };
 
-  input.addEventListener('input', () => {
+  const updateAmount = () => {
     const amount = parseAmount(input.value);
     const invalid = input.value.trim() !== '' && amount === null;
     if (invalid) input.setAttribute('aria-invalid', 'true');
@@ -93,12 +65,17 @@ function initGiroCode(give: HTMLElement) {
     markTier(amount);
     clearTimeout(timer);
     const mine = ++request;
-    timer = setTimeout(() => void drawCode(amount, mine), QR_DELAY_MS);
-  });
+    if (qrError) qrError.hidden = true;
+    if (qr.firstElementChild !== blank) qr.replaceChildren(blank);
+    if (amount !== null)
+      timer = setTimeout(() => void drawCode(amount, mine), QR_DELAY_MS);
+  };
+  input.addEventListener('input', updateAmount);
   input.addEventListener('blur', () => {
     const amount = parseAmount(input.value);
     if (amount) input.value = euro.format(amount);
   });
+  if (input.value) updateAmount();
 }
 
 function initTip(tip: HTMLElement) {

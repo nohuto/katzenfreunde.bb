@@ -169,9 +169,17 @@ function drawTrail(
     inside(clear, px, py, pad + s * 2);
   const score = (prints: Print[]) =>
     Math.min(prints.length, 22) - prints.filter(hug).length * 0.7;
-  const best = Array.from({ length: 32 }, walk)
-    .sort((p, q) => score(q) - score(p))[0]!
-    .slice(0, 26);
+  let best: Print[] = [];
+  let bestScore = -Infinity;
+  for (let i = 0; i < 32; i++) {
+    const prints = walk();
+    const value = score(prints);
+    if (value > bestScore) {
+      best = prints;
+      bestScore = value;
+    }
+  }
+  best = best.slice(0, 26);
   best.forEach(([px, py, angle], i) => {
     ctx.fillStyle = ink(0.12 + 0.12 * (i / Math.max(1, best.length - 1)));
     paw(ctx, px, py, angle, s * (0.94 + rand() * 0.12));

@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Banner from '../components/site/Banner.astro';
+import DatesEmpty from '../components/site/DatesEmpty.astro';
 import Photo from '../components/site/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
 import { contact, external, routes } from '../data/site';
@@ -63,19 +64,19 @@ import { cats } from '../data/cats';
       <section class="info glass" aria-labelledby="t-termin-a">
         <h2 id="t-termin-a">Nächste Termine</h2>
         <ul class="dates" data-dates>
-          {events.map((event) => (
-            <li data-until={event.date}>
-              <b>
-                {event.weekdayShort}, {event.day}. {event.month}
-              </b>
-              <span>
-                {event.short}, {event.from} bis {event.to}&nbsp;Uhr
-              </span>
-            </li>
-          ))}
-          <li class="dates__empty" hidden data-dates-empty>
-            Die nächsten Termine stehen noch nicht fest.
-          </li>
+          <template data-events>
+            {events.map((event) => (
+              <li data-until={event.date}>
+                <b>
+                  {event.weekdayShort}, {event.day}. {event.month}
+                </b>
+                <span>
+                  {event.short}, {event.from} bis {event.to}&nbsp;Uhr
+                </span>
+              </li>
+            ))}
+          </template>
+          <DatesEmpty>Die nächsten Termine stehen noch nicht fest.</DatesEmpty>
         </ul>
         <a class="go" href={routes.aktuelles}>
           <span>Alle Termine</span>
@@ -233,26 +234,28 @@ import { cats } from '../data/cats';
         <div>
           <h3 class="news__title">Termine</h3>
           <ul class="agenda" data-dates>
-            {events.map((event) => (
-              <li data-until={event.date}>
-                <span class="leaf" aria-hidden="true">
-                  <span class="leaf__m">{event.monthShort}</span>
-                  <span class="leaf__d">{event.day}</span>
-                </span>
-                <div>
-                  <h4 class="agenda__title">{event.title}</h4>
-                  <p>
-                    <time datetime={event.date}>{event.longDate}</time>,{' '}
-                    {event.hours}
-                  </p>
-                  <p>{event.place}</p>
-                </div>
-              </li>
-            ))}
-            <li class="dates__empty" hidden data-dates-empty>
+            <template data-events>
+              {events.map((event) => (
+                <li data-until={event.date}>
+                  <span class="leaf" aria-hidden="true">
+                    <span class="leaf__m">{event.monthShort}</span>
+                    <span class="leaf__d">{event.day}</span>
+                  </span>
+                  <div>
+                    <h4 class="agenda__title">{event.title}</h4>
+                    <p>
+                      <time datetime={event.date}>{event.longDate}</time>,{' '}
+                      {event.hours}
+                    </p>
+                    <p>{event.place}</p>
+                  </div>
+                </li>
+              ))}
+            </template>
+            <DatesEmpty>
               Neue Termine folgen. Fragen Sie uns gern:{' '}
               <a href={contact.tel}>{contact.phone}</a>
-            </li>
+            </DatesEmpty>
           </ul>
         </div>
         <div>

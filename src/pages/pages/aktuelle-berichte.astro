@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import DatesEmpty from '../../components/site/DatesEmpty.astro';
 import Photo from '../../components/site/Photo.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { external } from '../../data/site';
@@ -46,29 +47,31 @@ import { events } from '../../data/events';
       </label>
     </fieldset>
     <ol class="list" data-dates>
-      {events.map((event) => (
-        <li
-          class="list__row is-termin"
-          data-kind="termin"
-          data-until={event.date}
-        >
-          <div class="list__date">
-            <time datetime={event.date}>
-              <span class="list__d num">
-                {event.day}.&nbsp;{event.month}
-              </span>
-              <span class="list__y num">{event.year}</span>
-            </time>
-            <span class="list__type">Termin</span>
-          </div>
-          <div class="list__main">
-            <h2 class="list__t">{event.title}</h2>
-            <p>
-              Von {event.from} bis {event.to}&nbsp;Uhr {event.placeInline}.
-            </p>
-          </div>
-        </li>
-      ))}
+      <template data-events>
+        {events.map((event) => (
+          <li
+            class="list__row is-termin"
+            data-kind="termin"
+            data-until={event.date}
+          >
+            <div class="list__date">
+              <time datetime={event.date}>
+                <span class="list__d num">
+                  {event.day}.&nbsp;{event.month}
+                </span>
+                <span class="list__y num">{event.year}</span>
+              </time>
+              <span class="list__type">Termin</span>
+            </div>
+            <div class="list__main">
+              <h2 class="list__t">{event.title}</h2>
+              <p>
+                Von {event.from} bis {event.to}&nbsp;Uhr {event.placeInline}.
+              </p>
+            </div>
+          </li>
+        ))}
+      </template>
       <li class="list__row" data-kind="bericht" id="b-2026-05-05">
         <div class="list__date">
           <time datetime="2026-05-05">
@@ -250,9 +253,7 @@ import { events } from '../../data/events';
           </p>
         </div>
       </li>
-      <li class="dates__empty" hidden data-dates-empty>
-        Zurzeit stehen keine Termine fest.
-      </li>
+      <DatesEmpty>Zurzeit stehen keine Termine fest.</DatesEmpty>
     </ol>
     <section class="flyer" aria-labelledby="t-flyer">
       <h2 id="t-flyer" class="h-small">

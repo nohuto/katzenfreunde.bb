@@ -38,6 +38,7 @@
 }
 .brand img {
   width: 48px;
+  translate: -5.83%;
 }
 .brand__name {
   font-family: var(--font-head);

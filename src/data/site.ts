@@ -70,6 +70,12 @@ export const adoption = {
   tel: 'tel:+4917631325306',
 };
 
+export const board = {
+  chair: 'Jutta Framenau',
+  deputy: adoption.name,
+  treasurer: 'Marlis Kälber',
+};
+
 export const external = {
   instagram: 'https://www.instagram.com/katzenfreunde_bietigheim/',
   facebook: 'https://www.facebook.com/katzenfreundebibi/',

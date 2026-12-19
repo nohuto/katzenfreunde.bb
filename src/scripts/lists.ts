@@ -3,10 +3,17 @@ export function initDates(): void {
     timeZone: 'Europe/Berlin',
   }).format(new Date());
   for (const list of document.querySelectorAll('[data-dates]')) {
-    for (const item of list.querySelectorAll<HTMLElement>('[data-until]'))
+    const events = list.querySelector<HTMLTemplateElement>('[data-events]');
+    const empty = list.querySelector<HTMLElement>('[data-dates-empty]');
+    const message = empty?.querySelector('template');
+    if (!events || !empty || !message) continue;
+    for (const item of events.content.querySelectorAll<HTMLElement>(
+      '[data-until]',
+    ))
       if ((item.dataset.until ?? '') < today) item.remove();
-    if (!list.querySelector('[data-until]'))
-      list.querySelector('[data-dates-empty]')?.removeAttribute('hidden');
+    empty.hidden = events.content.childElementCount > 0;
+    empty.replaceChildren(message.content);
+    events.replaceWith(events.content);
   }
 }
 
