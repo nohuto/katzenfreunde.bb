@@ -3,3 +3,4 @@
 /.astro/
 /public/assets/
 /src/image-sources/
+*.md
