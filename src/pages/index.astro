@@ -4,9 +4,24 @@ import Banner from '../components/site/Banner.astro';
 import DatesEmpty from '../components/site/DatesEmpty.astro';
 import Photo from '../components/site/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
-import { contact, external, routes } from '../data/site';
+import { adoption, board, contact, external, routes } from '../data/site';
 import { events } from '../data/events';
 import { cats } from '../data/cats';
+
+const phoneContacts = [
+  {
+    question: 'Katze gefunden oder in Not?',
+    heading: 'Fundkatzen & Notfälle',
+    name: board.chair,
+    phone: contact.phone,
+    tel: contact.tel,
+  },
+  {
+    question: 'Katze adoptieren?',
+    heading: 'Katzenvermittlung',
+    ...adoption,
+  },
+];
 ---
 
 <Site
@@ -16,24 +31,21 @@ import { cats } from '../data/cats';
   <Banner />
   <div class="wrap a-info">
     <div class="a-info__grid">
-      <section class="info hot" aria-labelledby="t-hilfe-a">
-        <h2 id="t-hilfe-a">Katze gefunden oder in Not?</h2>
-        <a class="tel tel--xl" href={contact.tel}>
-          <Icon name="phone" />
-          <span class="num">{contact.phone}</span>
+      <section class="info hot help-contacts" aria-label="Telefonkontakte">
+        {phoneContacts.map(({ question, name, phone, tel }) => (
+          <a class="help-contact" href={tel}>
+            <h2>{question}</h2>
+            <span>{name}</span>
+            <span class="num">
+              <Icon name="phone" />
+              {phone}
+            </span>
+          </a>
+        ))}
+        <a class="go" href={routes.kontakt}>
+          <span>Alle Kontakte</span>
+          <Icon name="arrow-right" />
         </a>
-
-        <div class="hot__more">
-          <a class="hot__wa" href={contact.whatsappHref}>
-            <Icon name="whatsapp-logo" />
-            <span class="sr-only">WhatsApp </span>
-            {contact.whatsapp}
-          </a>
-          <a class="go" href={routes.kontakt}>
-            <span>Alle Kontakte</span>
-            <Icon name="arrow-right" />
-          </a>
-        </div>
       </section>
       <section class="info glass" aria-labelledby="t-katzen-a">
         <h2 id="t-katzen-a">Katzen suchen ein Zuhause</h2>
@@ -308,20 +320,16 @@ import { cats } from '../data/cats';
     <div class="wrap">
       <h2 id="t-kontakt">Kontakt</h2>
       <ul class="contact-grid">
-        <li>
-          <h3>Telefon</h3>
-          <a href={contact.tel} class="num">
-            <Icon name="phone" />
-            {contact.phone}
-          </a>
-        </li>
-        <li>
-          <h3>WhatsApp</h3>
-          <a href={contact.whatsappHref} class="num">
-            <Icon name="whatsapp-logo" />
-            {contact.whatsapp}
-          </a>
-        </li>
+        {phoneContacts.map(({ heading, name, phone, tel }) => (
+          <li>
+            <h3>{heading}</h3>
+            <a href={tel} class="num">
+              <Icon name="phone" />
+              {phone}
+            </a>
+            <small>{name}</small>
+          </li>
+        ))}
         <li>
           <h3>E-Mail</h3>
           <a href={contact.mailHref} class="mail">

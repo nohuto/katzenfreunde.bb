@@ -132,13 +132,6 @@ svg.i {
 .hot h2 {
   color: var(--on-band);
 }
-.hot__more {
-  margin-top: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 1.25rem;
-}
 .hot__wa {
   display: inline-flex;
   align-items: center;
