@@ -95,7 +95,6 @@
   list-style: none;
   margin-top: 2rem;
 }
-.contact-grid p,
 .contact-grid li {
   line-height: 1.55;
 }
@@ -154,7 +153,6 @@
   text-align: center;
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line-strong);
-  line-height: 1;
 }
 .leaf__m {
   background: var(--brand);
@@ -166,7 +164,6 @@
   font: var(--head-weight) var(--fs-xl) / 1 var(--font-head);
   padding: 0.35rem 0 0.4rem;
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
 }
 @media (min-width: 48rem) {
   .a-banner img {
@@ -269,7 +266,6 @@ a.steps-ic__dot:focus-visible {
 }
 .news-list h4 a {
   color: var(--ink);
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 }
 .news-list h4 a::after {
   content: '';

@@ -1,0 +1,22 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  file: string;
+  title: string;
+}
+
+const { file, title } = Astro.props;
+---
+
+<li>
+  <a href={`/assets/media/data/${file}`}>
+    <Icon name="file-pdf" />
+    <span>
+      <b>{title}</b>
+      <small>
+        PDF, <slot />
+      </small>
+    </span>
+  </a>
+</li>

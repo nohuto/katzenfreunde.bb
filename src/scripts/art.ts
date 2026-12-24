@@ -82,7 +82,7 @@ function drawTrail(
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  ink: (alpha: number) => string,
+  ink: string,
   clear: Rect[],
 ) {
   const rand = mulberry32(4817);
@@ -180,29 +180,18 @@ function drawTrail(
     }
   }
   best = best.slice(0, 26);
+  ctx.fillStyle = ink;
   best.forEach(([px, py, angle], i) => {
-    ctx.fillStyle = ink(0.12 + 0.12 * (i / Math.max(1, best.length - 1)));
+    ctx.globalAlpha = 0.12 + 0.12 * (i / Math.max(1, best.length - 1));
     paw(ctx, px, py, angle, s * (0.94 + rand() * 0.12));
   });
-}
-
-function inkFor(host: HTMLElement) {
-  const probe = document.createElement('span');
-  probe.className = 'art__probe';
-  host.append(probe);
-  const [r, g, b] = getComputedStyle(probe)
-    .color.match(/[\d.]+/g)!
-    .map(Number);
-  probe.remove();
-  return (alpha: number) => `rgba(${r},${g},${b},${alpha})`;
 }
 
 function clearRects(host: HTMLElement): Rect[] {
   const box = host.getBoundingClientRect();
   const selector =
-    'h1, h2, h3, p, li, dt, dd, a, button, .btn, figure, img, address, blockquote, label, aside';
+    'h1, h2, h3, p, li, dt, dd, a, button, figure, img, address, blockquote, label, aside';
   return [...host.querySelectorAll(selector)]
-    .filter((el) => !el.closest('.art'))
     .map((el) => {
       const r = el.getBoundingClientRect();
       return {
@@ -230,7 +219,7 @@ function mountArt(host: HTMLElement) {
     const key = `${w}x${h}x${document.documentElement.dataset.theme}x${dark.matches}`;
     if (key === size) return;
     size = key;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio, 2);
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -238,7 +227,7 @@ function mountArt(host: HTMLElement) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    drawTrail(ctx, w, h, inkFor(host), clearRects(host));
+    drawTrail(ctx, w, h, getComputedStyle(layer).color, clearRects(host));
   };
   new ResizeObserver(() => {
     clearTimeout(timer);
@@ -249,7 +238,6 @@ function mountArt(host: HTMLElement) {
     attributeFilter: ['data-theme'],
   });
   dark.addEventListener('change', render);
-  void document.fonts.ready.then(render);
   render();
 }
 

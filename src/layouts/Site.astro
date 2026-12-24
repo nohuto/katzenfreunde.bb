@@ -15,10 +15,9 @@ interface Props {
   title?: string;
   description: string;
   page: PageKey | null;
-  noindex?: boolean;
 }
 
-const { title, description, page, noindex = false } = Astro.props;
+const { title, description, page } = Astro.props;
 const canonical = page ? new URL(routes[page], Astro.site) : undefined;
 const favicon = await getImage({
   src: faviconSource,
@@ -67,10 +66,10 @@ const organization = logo && {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? (
-      <meta name="robots" content="noindex" />
-    ) : (
+    {canonical ? (
       <link rel="canonical" href={canonical} />
+    ) : (
+      <meta name="robots" content="noindex" />
     )}
     <meta
       name="theme-color"
@@ -87,7 +86,7 @@ const organization = logo && {
     <meta property="og:site_name" content={name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {!noindex && <meta property="og:url" content={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

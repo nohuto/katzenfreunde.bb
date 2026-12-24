@@ -45,7 +45,6 @@
 }
 .fold__t {
   font-weight: 600;
-  font-size: var(--fs-body);
 }
 .fold__t small {
   display: block;
@@ -86,7 +85,6 @@
   list-style: none;
   display: grid;
   gap: 0.6rem;
-  margin-top: 0.75rem;
 }
 .dont li {
   display: grid;
@@ -104,10 +102,6 @@
   .fold__body {
     padding-left: 1.25rem;
   }
-}
-
-.fold__steps {
-  max-width: 80ch;
 }
 
 .fold__steps ol {

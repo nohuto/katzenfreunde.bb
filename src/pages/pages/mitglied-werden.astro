@@ -1,7 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
+import PdfItem from '../../components/site/PdfItem.astro';
 import Photo from '../../components/site/Photo.astro';
-import Icon from '../../components/ui/Icon.astro';
 import { contact, membershipRates } from '../../data/site';
 ---
 
@@ -46,24 +46,15 @@ import { contact, membershipRates } from '../../data/site';
       </div>
       <div>
         <ul class="docs">
-          <li>
-            <a href="/assets/media/data/Aufnahmeantrag.pdf">
-              <Icon name="file-pdf" />
-              <span>
-                <b>Aufnahmeantrag</b>
-                <small>PDF, 91&nbsp;kB - für neue Mitglieder</small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/assets/media/data/Hoenig/SEPA.pdf">
-              <Icon name="file-pdf" />
-              <span>
-                <b>Informationen zur SEPA-Umstellung</b>
-                <small>PDF, 61&nbsp;kB</small>
-              </span>
-            </a>
-          </li>
+          <PdfItem file="Aufnahmeantrag.pdf" title="Aufnahmeantrag">
+            91&nbsp;kB - für neue Mitglieder
+          </PdfItem>
+          <PdfItem
+            file="Hoenig/SEPA.pdf"
+            title="Informationen zur SEPA-Umstellung"
+          >
+            61&nbsp;kB
+          </PdfItem>
         </ul>
         <h3 class="h-small member__fee">Beitrag</h3>
         <p>
@@ -103,9 +94,7 @@ import { contact, membershipRates } from '../../data/site';
       </div>
       <figure class="captioned">
         <Photo
-          name="futterstelle"
-          widths={[600]}
-          sizes="(max-width: 47.99rem) 100vw, 30rem"
+          name="futterstelle-miri"
           alt="Miri, eine getigerte Streunerkätzin, im Gestrüpp"
           tag="div"
         />

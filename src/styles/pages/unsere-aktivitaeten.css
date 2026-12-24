@@ -13,6 +13,7 @@
   gap: 1rem;
 }
 .vet-grid figure {
+  position: relative;
   margin: 0;
 }
 .vet-grid__img {
@@ -35,7 +36,6 @@
   max-width: 40rem;
 }
 .vet-credit__logo {
-  display: block;
   width: 10rem;
   padding: 0.5rem;
   border-radius: 8px;
@@ -63,27 +63,18 @@
     gap: 0.75rem;
   }
 }
-.vet-grid--glass figure {
-  position: relative;
-}
 .vet-grid--glass figcaption {
   position: absolute;
   left: 0.5rem;
   bottom: 0.5rem;
   max-width: calc(100% - 1rem);
-  margin: 0;
   padding: 0.45rem 0.75rem;
   border-radius: var(--radius-m);
   background: light-dark(rgb(255 255 255 / 0.72), rgb(22 26 20 / 0.72));
-  color: var(--ink);
+  backdrop-filter: blur(14px) saturate(1.2);
   font-size: var(--fs-s);
   font-weight: 500;
   line-height: 1.35;
-}
-@supports (backdrop-filter: blur(1px)) {
-  .vet-grid--glass figcaption {
-    backdrop-filter: blur(14px) saturate(1.2);
-  }
 }
 @supports not (backdrop-filter: blur(1px)) {
   .vet-grid--glass figcaption {
@@ -102,7 +93,6 @@
 }
 .stations__img {
   border-radius: var(--radius-l);
-  overflow: hidden;
 }
 @media (max-width: 63.99rem) {
   .stations {

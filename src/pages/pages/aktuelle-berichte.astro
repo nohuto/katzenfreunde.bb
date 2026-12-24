@@ -1,6 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import DatesEmpty from '../../components/site/DatesEmpty.astro';
+import PdfItem from '../../components/site/PdfItem.astro';
 import Photo from '../../components/site/Photo.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { external } from '../../data/site';
@@ -72,6 +73,7 @@ import { events } from '../../data/events';
           </li>
         ))}
       </template>
+      <DatesEmpty>Zurzeit stehen keine Termine fest.</DatesEmpty>
       <li class="list__row" data-kind="bericht" id="b-2026-05-05">
         <div class="list__date">
           <time datetime="2026-05-05">
@@ -87,12 +89,7 @@ import { events } from '../../data/events';
             Katzen zugute.
           </p>
         </div>
-        <Photo
-          name="plakat-danke-mai2026"
-          widths={[256]}
-          sizes="8rem"
-          class="list__img"
-        />
+        <Photo name="mai2026" widths={[256]} sizes="8rem" class="list__img" />
       </li>
       <li class="list__row" data-kind="verein" id="b-2026-04-03">
         <div class="list__date">
@@ -138,7 +135,7 @@ import { events } from '../../data/events';
           </p>
         </div>
         <Photo
-          name="bericht-spende400"
+          name="spendenbericht-400-euro"
           widths={[256]}
           sizes="8rem"
           class="list__img"
@@ -160,7 +157,7 @@ import { events } from '../../data/events';
           </p>
         </div>
         <Photo
-          name="bericht-piroschkas"
+          name="katzenkinder-piroschkas"
           widths={[256]}
           sizes="8rem"
           class="list__img"
@@ -186,18 +183,8 @@ import { events } from '../../data/events';
           </p>
         </div>
         <div class="list__imgs">
-          <Photo
-            name="bericht-katzenbaby-1"
-            widths={[300]}
-            sizes="8rem"
-            class="list__img"
-          />
-          <Photo
-            name="bericht-katzenbaby-2"
-            widths={[300]}
-            sizes="8rem"
-            class="list__img"
-          />
+          <Photo name="gerettetes-katzenbaby-1" class="list__img" />
+          <Photo name="gerettetes-katzenbaby-2" class="list__img" />
         </div>
       </li>
       <li class="list__row" data-kind="verein">
@@ -253,7 +240,6 @@ import { events } from '../../data/events';
           </p>
         </div>
       </li>
-      <DatesEmpty>Zurzeit stehen keine Termine fest.</DatesEmpty>
     </ol>
     <section class="flyer" aria-labelledby="t-flyer">
       <h2 id="t-flyer" class="h-small">
@@ -264,24 +250,12 @@ import { events } from '../../data/events';
         anderen öffentlichen Orten auslegen.
       </p>
       <ul class="docs">
-        <li>
-          <a href="/assets/media/data/Flyer_Vorderseite.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Flyer, Vorderseite</b>
-              <small>PDF, 2,3&nbsp;MB</small>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href="/assets/media/data/Flyer_Rueckseite.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Flyer, Rückseite</b>
-              <small>PDF, 1,9&nbsp;MB</small>
-            </span>
-          </a>
-        </li>
+        <PdfItem file="Flyer_Vorderseite.pdf" title="Flyer, Vorderseite">
+          2,3&nbsp;MB
+        </PdfItem>
+        <PdfItem file="Flyer_Rueckseite.pdf" title="Flyer, Rückseite">
+          1,9&nbsp;MB
+        </PdfItem>
       </ul>
     </section>
   </div>

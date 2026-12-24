@@ -5,30 +5,30 @@ import Icon from '../ui/Icon.astro';
 
 interface Props {
   name: string;
-  widths: number[];
+  widths?: number[];
   sizes?: string;
   alt?: string;
   class?: string;
   eager?: boolean;
   tag?: 'figure' | 'div';
   zoom?: boolean;
+  quality?: { avif: number; webp: number };
   wide?: { name: string; widths: number[] };
 }
 
 const {
   name,
-  widths,
   sizes = '100vw',
   alt = '',
   class: className,
   eager = false,
   tag: Tag = 'figure',
   zoom = false,
+  quality = { avif: 58, webp: 82 },
   wide,
 } = Astro.props;
 const src = photo(name);
-const top = Math.max(...widths);
-const height = Math.round((src.height / src.width) * top);
+const { widths = [Math.min(src.width, 800)] } = Astro.props;
 const formats = ['avif', 'webp'] as const;
 const variants = (source: typeof src, list: number[]) =>
   Promise.all(
@@ -38,24 +38,18 @@ const variants = (source: typeof src, list: number[]) =>
         widths: list,
         sizes,
         format,
-        quality: format === 'avif' ? 58 : 82,
+        quality: quality[format],
       }),
     ),
   );
 const [avif, webp] = await variants(src, widths);
 const wideSets = wide ? await variants(photo(wide.name), wide.widths) : [];
-const fallback = await getImage({
-  src,
-  width: top,
-  format: 'webp',
-  quality: 82,
-});
 const full = zoom
   ? await getImage({
       src,
       width: Math.min(src.width, 2048),
       format: 'webp',
-      quality: 82,
+      quality: quality.webp,
     })
   : null;
 ---
@@ -72,11 +66,11 @@ const full = zoom
     ))}
     <source type="image/avif" srcset={avif!.srcSet.attribute} sizes={sizes} />
     <img
-      src={fallback.src}
+      src={webp!.srcSet.values.at(-1)!.url}
       srcset={webp!.srcSet.attribute}
       sizes={sizes}
-      width={top}
-      height={height}
+      width={src.width}
+      height={src.height}
       alt={alt}
       loading={eager ? undefined : 'lazy'}
       fetchpriority={eager ? 'high' : undefined}

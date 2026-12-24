@@ -15,7 +15,7 @@ export const cats: CatListing[] = [
   {
     id: 'lola',
     name: 'Lola',
-    photo: 'lola',
+    photo: 'lola-vermittlung',
     alt: 'Lola, schwarz-weiße Katze, auf einer mit Teppich belegten Holztreppe',
     paragraphs: [
       'Lola weiblich ist 2 Jahre alt, kastriert, - sie liebt die Ruhe, ist pflegeleicht und gerne im Freien. Mit ihr ist man nicht alleine und man kann ein harmonisches Miteinander entwickeln.',
@@ -24,7 +24,7 @@ export const cats: CatListing[] = [
   {
     id: 'max-und-napoleon',
     name: 'Max und Napoleon',
-    photo: 'max-napoleon',
+    photo: 'max-napoleon-vermittlung',
     alt: 'Max und Napoleon, zwei Heilige-Birma-Kater mit hellem Fell und blauen Augen',
     paragraphs: [
       'PRIVATVERMITTLUNG: Wir suchen für unsere beiden Heilige Birma Kater ein neues liebevolles Zuhause, wegen einer schweren Katzenallergie eines Familienmitgliedes.',

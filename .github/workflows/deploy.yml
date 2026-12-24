@@ -28,6 +28,7 @@ jobs:
       - name: Build
         run: |
           npm ci
+          npm run format:check
           npm run build
 
       - name: Deploy

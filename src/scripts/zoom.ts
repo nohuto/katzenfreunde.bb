@@ -51,7 +51,8 @@ export function initZoom(): void {
     if (!link?.matches('a[data-zoom]')) return;
     const revealLink = () => {
       if (document.activeElement !== link) return;
-      const { top, bottom } = link.getBoundingClientRect();
+      const photo = link.closest('.photo') ?? link;
+      const { top, bottom } = photo.getBoundingClientRect();
       const header = document.querySelector('[data-menu]');
       if (
         top >= innerHeight ||

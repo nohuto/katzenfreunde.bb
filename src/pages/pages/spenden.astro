@@ -1,10 +1,12 @@
 ---
 import Site from '../../layouts/Site.astro';
+import PdfItem from '../../components/site/PdfItem.astro';
 import Photo from '../../components/site/Photo.astro';
 import CopyButton from '../../components/ui/CopyButton.astro';
 import Icon from '../../components/ui/Icon.astro';
 import {
   bank,
+  board,
   contact,
   external,
   ibanGroups,
@@ -80,8 +82,7 @@ import {
               popovertarget="betrag-info"
               aria-label="Wofür wir Ihre Spende einsetzen"
             >
-              <Icon name="info" />
-              Wofür?
+              <Icon name="info" /> Wofür?
             </button>
           </p>
           <div class="slip__grid">
@@ -198,7 +199,7 @@ import {
         </div>
         <div class="give__alt">
           <p>
-            Sie können auch mit <Icon name="si-paypal" class="i paypal" />
+            Sie können auch mit <Icon name="si-paypal" class="i paypal" />{' '}
             <a href={external.paypal}>PayPal spenden</a>. Für eine regelmäßige
             Unterstützung schicken Sie uns das{' '}
             <a href="/assets/media/data/Spendenformular.pdf">
@@ -210,7 +211,7 @@ import {
       </div>
     </div>
   </section>
-  <section class="section" aria-label="Wohin Ihre Spende geht">
+  <section class="section" aria-labelledby="t-wohin">
     <div class="wrap">
       <h2 id="t-wohin">Wohin Ihre Spende geht</h2>
       <div class="figs">
@@ -251,24 +252,15 @@ import {
           absetzbar.
         </p>
         <ul class="docs">
-          <li>
-            <a href="/assets/media/data/Aufnahmeantrag.pdf">
-              <Icon name="file-pdf" />
-              <span>
-                <b>Aufnahmeantrag</b>
-                <small>PDF, 91&nbsp;kB</small>
-              </span>
-            </a>
-          </li>
-          <li>
-            <a href="/assets/media/data/Hoenig/SEPA.pdf">
-              <Icon name="file-pdf" />
-              <span>
-                <b>Informationen zur SEPA-Umstellung</b>
-                <small>PDF, 61&nbsp;kB</small>
-              </span>
-            </a>
-          </li>
+          <PdfItem file="Aufnahmeantrag.pdf" title="Aufnahmeantrag">
+            91&nbsp;kB
+          </PdfItem>
+          <PdfItem
+            file="Hoenig/SEPA.pdf"
+            title="Informationen zur SEPA-Umstellung"
+          >
+            61&nbsp;kB
+          </PdfItem>
         </ul>
       </section>
       <section id="pflege" aria-labelledby="t-pflege">
@@ -279,7 +271,7 @@ import {
           bieten der Katze Platz und schenken ihr Zeit und Zuwendung.
         </p>
         <Photo
-          name="plakat-pflegestellen"
+          name="katzenvermittlung1"
           widths={[480, 800]}
           sizes="14rem"
           alt="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"
@@ -314,7 +306,9 @@ import {
           </p>
         </div>
         <div>
-          <h3 class="h-small">Über den Futter-Shuttle</h3>
+          <h3 id="ueber-den-futter-shuttle" class="h-small">
+            Über den Futter-Shuttle
+          </h3>
           <p>
             Wenn Sie Ihr Tierfutter über unseren Link beim Futter-Shuttle
             bestellen, unterstützen Sie damit den Verein.
@@ -326,8 +320,8 @@ import {
         </div>
       </div>
       <p class="asknote">
-        Fragen zu Spenden oder Beiträgen beantwortet Marlis Kälber, die sich um
-        die Finanzen des Vereins kümmert:{' '}
+        Fragen zu Spenden oder Beiträgen beantwortet {board.treasurer}, die sich
+        um die Finanzen des Vereins kümmert:{' '}
         <a class="mail" href={contact.mailHref}>
           {contact.mail}
         </a>

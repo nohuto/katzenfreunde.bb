@@ -1,7 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
+import PdfItem from '../../components/site/PdfItem.astro';
 import Photo from '../../components/site/Photo.astro';
-import Icon from '../../components/ui/Icon.astro';
 ---
 
 <Site
@@ -41,9 +41,7 @@ import Icon from '../../components/ui/Icon.astro';
         Maßnahmen schützen Wildtiere, ohne einer Katze zu schaden.
       </p>
       <Photo
-        name="ratgeber-garten"
-        widths={[499]}
-        sizes="(max-width: 47.99rem) 100vw, 48rem"
+        name="katzenratgeber-seitenbild"
         alt="Katze in einem bepflanzten Hof mit Treppe"
         class="tips__img"
       />
@@ -79,15 +77,12 @@ import Icon from '../../components/ui/Icon.astro';
         wichtigsten Punkte in einem Merkblatt zusammengefasst.
       </p>
       <ul class="docs">
-        <li>
-          <a href="/assets/media/data/Katze_und_Urlaub.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Merkblatt „Katze und Urlaub“</b>
-              <small>PDF, 28&nbsp;kB</small>
-            </span>
-          </a>
-        </li>
+        <PdfItem
+          file="Katze_und_Urlaub.pdf"
+          title="Merkblatt „Katze und Urlaub“"
+        >
+          28&nbsp;kB
+        </PdfItem>
       </ul>
     </section>
     <section id="katzenschutz" aria-labelledby="t-schutz">
@@ -97,15 +92,12 @@ import Icon from '../../components/ui/Icon.astro';
         Tierschutzbundes.
       </p>
       <ul class="docs">
-        <li>
-          <a href="/assets/media/data/Der_grosse_Katzenschutzreport.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Der große Katzenschutzreport</b>
-              <small>PDF, 5,9&nbsp;MB - Deutscher Tierschutzbund</small>
-            </span>
-          </a>
-        </li>
+        <PdfItem
+          file="Der_grosse_Katzenschutzreport.pdf"
+          title="Der große Katzenschutzreport"
+        >
+          5,9&nbsp;MB - Deutscher Tierschutzbund
+        </PdfItem>
       </ul>
     </section>
   </div>

@@ -1,6 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { contact } from '../../data/site';
+import { board, contact } from '../../data/site';
 ---
 
 <Site
@@ -181,7 +181,7 @@ import { contact } from '../../data/site';
           {contact.mail}
         </a>
         <br />
-        1. Vorsitzende: Jutta Framenau
+        1. Vorsitzende: {board.chair}
         <br />
         Website:{' '}
         <a href="https://katzenfreunde-bietigheim-bissingen.de/">
@@ -192,7 +192,7 @@ import { contact } from '../../data/site';
     <section>
       <h2>3. Ansprechpartnerin für Datenschutzfragen</h2>
       <p>
-        Frau Jutta Framenau
+        Frau {board.chair}
         <br />
         Katzenfreunde Bietigheim-Bissingen e.&nbsp;V.
         <br />

@@ -1,9 +1,3 @@
-.two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem clamp(2rem, 5vw, 5rem);
-  align-items: start;
-}
 .reasons {
   display: grid;
   gap: 1.25rem;
@@ -22,7 +16,6 @@
   align-items: start;
 }
 @media (max-width: 47.99rem) {
-  .two,
   .foster {
     grid-template-columns: 1fr;
   }
@@ -40,9 +33,6 @@
   grid-auto-rows: 1px;
   row-gap: 0;
   margin-bottom: -1.5rem;
-}
-.profiles--masonry > .profile {
-  height: max-content;
 }
 .profile {
   display: grid;
@@ -77,9 +67,6 @@
   justify-self: center;
   max-width: 34rem;
 }
-.pinned a {
-  display: block;
-}
 .pinned img {
   border-radius: var(--radius-m);
 }
@@ -104,7 +91,6 @@
   margin-top: 1.25rem;
   font: var(--head-weight) var(--fs-num-fee) / 1.05 var(--font-head);
   color: var(--brand);
-  margin-bottom: 0.35rem;
 }
 .fee-fig + p + .muted {
   margin-top: 0.75rem;
@@ -126,7 +112,7 @@
   color: var(--muted);
 }
 .panel {
-  background: var(--panel-bg);
+  background: var(--surface);
   border-radius: 20px;
   box-shadow: var(--panel-shadow);
   padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
@@ -211,7 +197,7 @@
   right: -1.25rem;
   height: 1.75rem;
   background: color-mix(in srgb, var(--brand) 30%, transparent);
-  mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2040%22%3E%3Cg%20transform%3D%22translate(4%2022)%20rotate(70)%20scale(0.1)%20translate(-128%20-128)%22%3E%3Cpath%20d%3D%22M240%2C108a28%2C28%2C0%2C1%2C1-28-28A28%2C28%2C0%2C0%2C1%2C240%2C108ZM72%2C108a28%2C28%2C0%2C1%2C0-28%2C28A28%2C28%2C0%2C0%2C0%2C72%2C108ZM92%2C88A28%2C28%2C0%2C1%2C0%2C64%2C60%2C28%2C28%2C0%2C0%2C0%2C92%2C88Zm72%2C0a28%2C28%2C0%2C1%2C0-28-28A28%2C28%2C0%2C0%2C0%2C164%2C88Zm23.12%2C60.86a35.3%2C35.3%2C0%2C0%2C1-16.87-21.14%2C44%2C44%2C0%2C0%2C0-84.5%2C0A35.25%2C35.25%2C0%2C0%2C1%2C69%2C148.82%2C40%2C40%2C0%2C0%2C0%2C88%2C224a39.48%2C39.48%2C0%2C0%2C0%2C15.52-3.13%2C64.09%2C64.09%2C0%2C0%2C1%2C48.87%2C0%2C40%2C40%2C0%2C0%2C0%2C34.73-72Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(42%2012)%20rotate(80)%20scale(0.1)%20translate(-128%20-128)%22%3E%3Cpath%20d%3D%22M240%2C108a28%2C28%2C0%2C1%2C1-28-28A28%2C28%2C0%2C0%2C1%2C240%2C108ZM72%2C108a28%2C28%2C0%2C1%2C0-28%2C28A28%2C28%2C0%2C0%2C0%2C72%2C108ZM92%2C88A28%2C28%2C0%2C1%2C0%2C64%2C60%2C28%2C28%2C0%2C0%2C0%2C92%2C88Zm72%2C0a28%2C28%2C0%2C1%2C0-28-28A28%2C28%2C0%2C0%2C0%2C164%2C88Zm23.12%2C60.86a35.3%2C35.3%2C0%2C0%2C1-16.87-21.14%2C44%2C44%2C0%2C0%2C0-84.5%2C0A35.25%2C35.25%2C0%2C0%2C1%2C69%2C148.82%2C40%2C40%2C0%2C0%2C0%2C88%2C224a39.48%2C39.48%2C0%2C0%2C0%2C15.52-3.13%2C64.09%2C64.09%2C0%2C0%2C1%2C48.87%2C0%2C40%2C40%2C0%2C0%2C0%2C34.73-72Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(80%2024)%20rotate(95)%20scale(0.1)%20translate(-128%20-128)%22%3E%3Cpath%20d%3D%22M240%2C108a28%2C28%2C0%2C1%2C1-28-28A28%2C28%2C0%2C0%2C1%2C240%2C108ZM72%2C108a28%2C28%2C0%2C1%2C0-28%2C28A28%2C28%2C0%2C0%2C0%2C72%2C108ZM92%2C88A28%2C28%2C0%2C1%2C0%2C64%2C60%2C28%2C28%2C0%2C0%2C0%2C92%2C88Zm72%2C0a28%2C28%2C0%2C1%2C0-28-28A28%2C28%2C0%2C0%2C0%2C164%2C88Zm23.12%2C60.86a35.3%2C35.3%2C0%2C0%2C1-16.87-21.14%2C44%2C44%2C0%2C0%2C0-84.5%2C0A35.25%2C35.25%2C0%2C0%2C1%2C69%2C148.82%2C40%2C40%2C0%2C0%2C0%2C88%2C224a39.48%2C39.48%2C0%2C0%2C0%2C15.52-3.13%2C64.09%2C64.09%2C0%2C0%2C1%2C48.87%2C0%2C40%2C40%2C0%2C0%2C0%2C34.73-72Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(116%2014)%20rotate(85)%20scale(0.1)%20translate(-128%20-128)%22%3E%3Cpath%20d%3D%22M240%2C108a28%2C28%2C0%2C1%2C1-28-28A28%2C28%2C0%2C0%2C1%2C240%2C108ZM72%2C108a28%2C28%2C0%2C1%2C0-28%2C28A28%2C28%2C0%2C0%2C0%2C72%2C108ZM92%2C88A28%2C28%2C0%2C1%2C0%2C64%2C60%2C28%2C28%2C0%2C0%2C0%2C92%2C88Zm72%2C0a28%2C28%2C0%2C1%2C0-28-28A28%2C28%2C0%2C0%2C0%2C164%2C88Zm23.12%2C60.86a35.3%2C35.3%2C0%2C0%2C1-16.87-21.14%2C44%2C44%2C0%2C0%2C0-84.5%2C0A35.25%2C35.25%2C0%2C0%2C1%2C69%2C148.82%2C40%2C40%2C0%2C0%2C0%2C88%2C224a39.48%2C39.48%2C0%2C0%2C0%2C15.52-3.13%2C64.09%2C64.09%2C0%2C0%2C1%2C48.87%2C0%2C40%2C40%2C0%2C0%2C0%2C34.73-72Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E')
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 0 135 40'%3E%3Cdefs%3E%3Cpath id='p' d='M240,108a28,28,0,1,1-28-28A28,28,0,0,1,240,108ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm72,0a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm23.12,60.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72Z'/%3E%3C/defs%3E%3Cuse href='%23p' transform='translate(4 22) rotate(70) scale(0.1) translate(-128 -128)'/%3E%3Cuse href='%23p' transform='translate(42 12) rotate(80) scale(0.1) translate(-128 -128)'/%3E%3Cuse href='%23p' transform='translate(80 24) rotate(95) scale(0.1) translate(-128 -128)'/%3E%3Cuse href='%23p' transform='translate(116 14) rotate(85) scale(0.1) translate(-128 -128)'/%3E%3C/svg%3E")
     left center / auto 100% no-repeat;
 }
 

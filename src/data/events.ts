@@ -1,40 +1,5 @@
-const weekdays = [
-  'Sonntag',
-  'Montag',
-  'Dienstag',
-  'Mittwoch',
-  'Donnerstag',
-  'Freitag',
-  'Samstag',
-];
-const months = [
-  'Januar',
-  'Februar',
-  'März',
-  'April',
-  'Mai',
-  'Juni',
-  'Juli',
-  'August',
-  'September',
-  'Oktober',
-  'November',
-  'Dezember',
-];
-const monthsShort = [
-  'Jan.',
-  'Feb.',
-  'März',
-  'Apr.',
-  'Mai',
-  'Juni',
-  'Juli',
-  'Aug.',
-  'Sep.',
-  'Okt.',
-  'Nov.',
-  'Dez.',
-];
+const german = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  date.toLocaleDateString('de-DE', { timeZone: 'UTC', ...options });
 
 const records = [
   {
@@ -61,17 +26,16 @@ const records = [
 
 export const events = records.map((event) => {
   const date = new Date(`${event.date}T12:00:00Z`);
-  const weekday = weekdays[date.getUTCDay()] ?? '';
+  const weekday = german(date, { weekday: 'long' });
   const day = date.getUTCDate();
-  const month = months[date.getUTCMonth()] ?? '';
+  const month = german(date, { month: 'long' });
   const year = date.getUTCFullYear();
   return {
     ...event,
-    weekday,
     weekdayShort: weekday.slice(0, 2),
     day,
     month,
-    monthShort: monthsShort[date.getUTCMonth()] ?? '',
+    monthShort: month.length > 4 ? `${month.slice(0, 3)}.` : month,
     year,
     longDate: `${weekday}, ${day}.\u00a0${month} ${year}`,
     hours: `${event.from}-${event.to}\u00a0Uhr`,

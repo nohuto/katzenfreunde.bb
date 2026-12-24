@@ -1,8 +1,6 @@
 .steps {
   list-style: none;
   counter-reset: step;
-  display: grid;
-  max-width: 46rem;
 }
 .steps li {
   counter-increment: step;

@@ -1,74 +1,27 @@
 ---
 import { readFile } from 'node:fs/promises';
-
-const brands = import.meta.glob<string>('../../icons/si-*.svg', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-
-type IconName =
-  | 'arrow-right'
-  | 'arrow-up-right'
-  | 'arrows-in'
-  | 'arrows-out'
-  | 'baby'
-  | 'bank'
-  | 'caret-down'
-  | 'cat'
-  | 'check'
-  | 'circle-half'
-  | 'copy'
-  | 'download-simple'
-  | 'envelope-simple'
-  | 'facebook-logo'
-  | 'file-pdf'
-  | 'first-aid'
-  | 'hand-coins'
-  | 'heart'
-  | 'house-line'
-  | 'info'
-  | 'instagram-logo'
-  | 'list'
-  | 'moon'
-  | 'package'
-  | 'paw-print'
-  | 'phone'
-  | 'printer'
-  | 'shield-check'
-  | 'si-paypal'
-  | 'stethoscope'
-  | 'sun'
-  | 'users-three'
-  | 'warning-circle'
-  | 'whatsapp-logo'
-  | 'x';
+import type { PhosphorIcon } from '@phosphor-icons/core';
+import paypal from '../../icons/si-paypal.svg?raw';
 
 interface Props {
-  name: IconName;
-  weight?: 'regular' | 'bold';
-  size?: string;
+  name: PhosphorIcon['name'] | 'si-paypal';
   class?: string;
 }
 
-const { name, weight = 'regular', size, class: className = 'i' } = Astro.props;
+const { name, class: className = 'i' } = Astro.props;
 
-const file = weight === 'regular' ? `${name}.svg` : `${name}-${weight}.svg`;
 const source =
-  brands[`../../icons/${name}.svg`] ??
-  (await readFile(
-    new URL(
-      `../../../node_modules/@phosphor-icons/core/assets/${weight}/${file}`,
-      import.meta.url,
-    ),
-    'utf8',
-  ));
+  name === 'si-paypal'
+    ? paypal
+    : await readFile(
+        `node_modules/@phosphor-icons/core/assets/regular/${name}.svg`,
+        'utf8',
+      );
 
-const dimensions = size ? ` width="${size}" height="${size}"` : '';
 const classes = name.startsWith('arrow-') ? `${className} ${name}` : className;
 const markup = source.replace(
   '<svg ',
-  `<svg class="${classes}"${dimensions} aria-hidden="true" focusable="false" `,
+  `<svg class="${classes}" aria-hidden="true" focusable="false" `,
 );
 ---
 

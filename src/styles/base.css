@@ -118,10 +118,7 @@ a:hover {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 }
 @media (pointer: fine) {
@@ -170,14 +167,6 @@ label:has(> input) input {
 .lead--wide {
   max-width: 64rem;
 }
-:is(
-  .prose,
-  .section__head p,
-  .give__alt,
-  .flyer,
-  .dont,
-  .list__main > p,
-  .asknote
-) {
+:is(.prose, .section__head p, .give__alt, .flyer, .asknote) {
   max-width: 80ch;
 }

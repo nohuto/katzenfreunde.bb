@@ -22,7 +22,6 @@
 }
 .reach__val {
   font-weight: 600;
-  font-size: var(--fs-body);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -36,11 +35,10 @@
 .badge {
   position: relative;
   overflow: hidden;
-  padding: 1.5rem 1.5rem 1.25rem;
+  padding: 2.6rem 1.5rem 1.25rem;
   background: var(--surface);
   border-radius: var(--radius-l);
   box-shadow: var(--panel-shadow);
-  padding-top: 2.6rem;
   text-align: center;
 }
 .badge__role {
@@ -97,8 +95,6 @@
     position: absolute;
     inset: -12px 0;
   }
-}
-@media (pointer: coarse) {
   .badge__ways > a {
     position: relative;
   }

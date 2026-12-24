@@ -1,5 +1,4 @@
 import { eventElement } from './dom';
-import { storageGet, storageRemove, storageSet } from './storage';
 
 const root = document.documentElement;
 const THEME_KEY = 'theme_override';
@@ -16,7 +15,6 @@ function syncThemeColor(): void {
 }
 
 export function initTheme(): void {
-  syncThemeColor();
   const group = document.querySelector('[data-theme-group]');
   if (!group) return;
   const buttons = [
@@ -31,8 +29,13 @@ export function initTheme(): void {
   };
   let saved = true;
   addEventListener('pageshow', (event) => {
-    const stored = event.persisted && saved ? storageGet(THEME_KEY) : undefined;
-    if (stored === undefined) return;
+    if (!event.persisted || !saved) return;
+    let stored: string | null;
+    try {
+      stored = localStorage.getItem(THEME_KEY);
+    } catch {
+      return;
+    }
     root.dataset.theme =
       stored === 'light' || stored === 'dark' ? stored : 'auto';
     syncThemeColor();
@@ -44,10 +47,13 @@ export function initTheme(): void {
         ?.dataset.themeSet;
     if (!theme) return;
     root.dataset.theme = theme;
-    saved =
-      theme === 'auto'
-        ? storageRemove(THEME_KEY)
-        : storageSet(THEME_KEY, theme);
+    try {
+      if (theme === 'auto') localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, theme);
+      saved = true;
+    } catch {
+      saved = false;
+    }
     syncThemeColor();
     mark();
   });

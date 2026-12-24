@@ -1,23 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro';
+import PdfItem from '../../components/site/PdfItem.astro';
 import Photo from '../../components/site/Photo.astro';
 import CatCard from '../../components/site/CatCard.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { getImage } from 'astro:assets';
-import { photo } from '../../data/photos';
 import { adoption, contact, routes } from '../../data/site';
 import { cats } from '../../data/cats';
-const poster = await getImage({
-  src: photo('plakat-pflegestellen'),
-  width: 1536,
-  format: 'webp',
-  quality: 82,
-});
 ---
 
 <Site
   title="Vermittlung"
-  description="Lola und zwei Katzenpaare suchen ein Zuhause. Lernen Sie die Katzen kennen und erfahren Sie mehr über die Vermittlung, Schutzgebühren und Formulare."
+  description="Unsere Katzen suchen ein Zuhause. Lernen Sie sie kennen und erfahren Sie mehr über die Vermittlung, Schutzgebühren und Formulare."
   page="vermittlung"
 >
   <div data-art class="page-head">
@@ -140,7 +133,7 @@ const poster = await getImage({
   </section>
 
   <section class="section" id="gebuehren" aria-labelledby="t-gebuehren">
-    <div class="wrap two">
+    <div class="wrap split">
       <div>
         <h2 id="t-gebuehren">Schutzgebühren</h2>
         <p class="fee-fig num">100 bis 200&nbsp;€</p>
@@ -176,7 +169,7 @@ const poster = await getImage({
 
   <section class="section" id="formulare" aria-labelledby="t-formulare">
     <div class="wrap">
-      <div class="section__head section__head--stack">
+      <div class="section__head">
         <h2 id="t-formulare">Formulare</h2>
         <p>
           Für Ihre Anfrage füllen Sie bitte das Interessenten-Kontaktformular
@@ -185,29 +178,16 @@ const poster = await getImage({
         </p>
       </div>
       <ul class="docs">
-        <li>
-          <a href="/assets/media/data/Hoenig/Interessenten-Kontaktformular.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Interessenten-Kontaktformular</b>
-              <small>
-                PDF, 111&nbsp;kB - wenn Sie eine Katze aufnehmen möchten
-              </small>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a href="/assets/media/data/Abgabevereinbarung.pdf">
-            <Icon name="file-pdf" />
-            <span>
-              <b>Abgabevereinbarung</b>
-              <small>
-                PDF, 97&nbsp;kB - der Vertrag, den Sie bei der Übergabe der
-                Katze unterschreiben
-              </small>
-            </span>
-          </a>
-        </li>
+        <PdfItem
+          file="Hoenig/Interessenten-Kontaktformular.pdf"
+          title="Interessenten-Kontaktformular"
+        >
+          111&nbsp;kB - wenn Sie eine Katze aufnehmen möchten
+        </PdfItem>
+        <PdfItem file="Abgabevereinbarung.pdf" title="Abgabevereinbarung">
+          97&nbsp;kB - der Vertrag, den Sie bei der Übergabe der Katze
+          unterschreiben
+        </PdfItem>
       </ul>
     </div>
   </section>
@@ -255,17 +235,12 @@ const poster = await getImage({
         </div>
       </div>
       <figure class="pinned">
-        <a
-          href={poster.src}
-          data-zoom="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"
-        >
-          <Photo
-            name="plakat-pflegestellen"
-            widths={[800]}
-            sizes="(max-width: 47.99rem) 100vw, 40vw"
-            alt="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"
-          />
-        </a>
+        <Photo
+          name="katzenvermittlung1"
+          alt="Plakat: Wir suchen dringend Pflegestellen für unsere Katzen"
+          tag="div"
+          zoom
+        />
         <figcaption>Das Plakat zum Ausdrucken und Weitergeben.</figcaption>
       </figure>
     </div>

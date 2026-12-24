@@ -1,6 +1,5 @@
 ---
 import Site from '../layouts/Site.astro';
-import Banner from '../components/site/Banner.astro';
 import DatesEmpty from '../components/site/DatesEmpty.astro';
 import Photo from '../components/site/Photo.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -28,7 +27,14 @@ const phoneContacts = [
   description="Die Katzenfreunde Bietigheim-Bissingen helfen seit 1991 herrenlosen, ausgesetzten und verletzten Katzen in der Region."
   page="start"
 >
-  <Banner />
+  <Photo
+    name="schlafende-katze"
+    widths={[800, 1280]}
+    wide={{ name: 'schlafende-katze-breit', widths: [1024, 1440, 1920] }}
+    quality={{ avif: 42, webp: 80 }}
+    class="a-banner"
+    eager
+  />
   <div class="wrap a-info">
     <div class="a-info__grid">
       <section class="info hot help-contacts" aria-label="Telefonkontakte">
@@ -122,7 +128,7 @@ const phoneContacts = [
       <ul class="tasks">
         <li>
           <Photo
-            name="lola"
+            name="lola-vermittlung"
             widths={[160, 320, 480, 800]}
             sizes="(max-width: 63.99rem) 50vw, 290px"
             alt="Lola, schwarz-weiße Katze, auf einer mit Teppich belegten Holztreppe"
@@ -137,7 +143,7 @@ const phoneContacts = [
         </li>
         <li>
           <Photo
-            name="stock-katze-draussen"
+            name="streunerkatze-nafplio"
             widths={[200, 400, 640]}
             sizes="(max-width: 47.99rem) 45vw, (max-width: 63.99rem) 50vw, 290px"
           />
@@ -148,7 +154,7 @@ const phoneContacts = [
         </li>
         <li>
           <Photo
-            name="vereinsarchiv-garten"
+            name="spenden-vereinsarchiv-katze"
             widths={[200, 400, 600]}
             sizes="(max-width: 47.99rem) 45vw, (max-width: 63.99rem) 50vw, 290px"
           />
@@ -159,7 +165,7 @@ const phoneContacts = [
         </li>
         <li>
           <Photo
-            name="einfangaktion"
+            name="einfangaktion-zwei-helferinnen"
             widths={[200, 400, 600]}
             sizes="(max-width: 47.99rem) 45vw, (max-width: 63.99rem) 50vw, 290px"
           />
@@ -285,7 +291,7 @@ const phoneContacts = [
                 </p>
               </div>
               <Photo
-                name="plakat-danke-mai2026"
+                name="mai2026"
                 widths={[256]}
                 sizes="7.5rem"
                 class="news-list__img"

@@ -3,6 +3,39 @@ import Site from '../../layouts/Site.astro';
 import Photo from '../../components/site/Photo.astro';
 import Icon from '../../components/ui/Icon.astro';
 import { external, routes } from '../../data/site';
+
+const vetPhotos = [
+  {
+    name: 'tieraerztliche-versorgung-projektil',
+    widths: [267],
+    caption: 'Projektil in der Haut einer Katze',
+  },
+  {
+    name: 'tieraerztliche-versorgung-katzenschnupfen',
+    widths: [225],
+    caption: 'Katze mit Katzenschnupfen',
+  },
+  {
+    name: 'tieraerztliche-versorgung-katzenschur',
+    widths: [360, 600],
+    caption: 'Katzenschur',
+  },
+  {
+    name: 'ehrung-jutta-framenau-1',
+    widths: [249],
+    caption: 'Kätzchen bekommt das Fläschchen',
+  },
+  {
+    name: 'tieraerztliche-versorgung-ohramputation',
+    widths: [250],
+    caption: 'Kater nach Ohramputation wegen eines Tumors',
+  },
+  {
+    name: 'tieraerztliche-versorgung-wuermer',
+    widths: [360, 600],
+    caption: 'Würmer',
+  },
+];
 ---
 
 <Site
@@ -60,95 +93,26 @@ import { external, routes } from '../../data/site';
       </div>
       <p class="vet-warn">Einige Fotos zeigen Verletzungen und Parasiten.</p>
       <ul class="vet-grid vet-grid--glass">
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-projektil"
-              widths={[267]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Projektil in der Haut einer Katze</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-schnupfen"
-              widths={[225]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Katze mit Katzenschnupfen</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-schur"
-              widths={[360, 600]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Katzenschur</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-schoppenkatze"
-              widths={[249]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Kätzchen bekommt das Fläschchen</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-ohr"
-              widths={[250]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Kater nach Ohramputation wegen eines Tumors</figcaption>
-          </figure>
-        </li>
-        <li>
-          <figure>
-            <Photo
-              name="tierarzt-wuermer"
-              widths={[360, 600]}
-              sizes="(max-width: 47.99rem) 45vw, 22rem"
-              alt=""
-              class="vet-grid__img"
-              tag="div"
-              zoom
-            />
-            <figcaption>Würmer</figcaption>
-          </figure>
-        </li>
+        {vetPhotos.map(({ name, widths, caption }) => (
+          <li>
+            <figure>
+              <Photo
+                name={name}
+                widths={widths}
+                sizes="(max-width: 47.99rem) 45vw, 22rem"
+                class="vet-grid__img"
+                tag="div"
+                zoom
+              />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          </li>
+        ))}
       </ul>
       <div class="vet-credit">
         <a class="vet-credit__logo" href={external.tierarztPraxis}>
           <Photo
-            name="tierarzt-praxis-logo"
+            name="tierarztpraxis-bietigheim-bissingen-logo"
             widths={[320]}
             sizes="10rem"
             alt="Tierarztpraxis Bietigheim-Bissingen"
@@ -207,9 +171,7 @@ import { external, routes } from '../../data/site';
           </p>
         </section>
         <Photo
-          name="futterstelle"
-          widths={[600]}
-          sizes="(max-width: 47.99rem) 100vw, 20rem"
+          name="futterstelle-miri"
           alt="Miri, eine Streunerkätzin, wartet nahe ihrer Futterstelle"
           class="stations__img"
         />
@@ -252,14 +214,14 @@ import { external, routes } from '../../data/site';
       </div>
       <div class="floh-photos">
         <Photo
-          name="flohmarkt-stand"
+          name="flohmarkt-seitenmotiv-1"
           widths={[200, 400, 600]}
           sizes="(max-width: 47.99rem) 45vw, (max-width: 76rem) calc(22.5vw - 12px), 262px"
           alt="Flohmarktstand der Katzenfreunde in der Altstadt"
           class="floh-photos__img"
         />
         <Photo
-          name="flohmarkt-stand-2"
+          name="flohmarkt-seitenmotiv-2"
           widths={[200, 400, 600]}
           sizes="(max-width: 47.99rem) 45vw, (max-width: 76rem) calc(22.5vw - 12px), 262px"
           alt="Bücher und Spiele am Flohmarktstand"

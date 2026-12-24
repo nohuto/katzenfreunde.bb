@@ -13,11 +13,8 @@ svg.i {
   background: var(--tint);
 }
 .section__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  display: grid;
+  gap: 0.5rem;
   margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
 }
 .section__head p {
@@ -45,7 +42,6 @@ svg.i {
   position: relative;
   margin: 0;
   overflow: hidden;
-  min-height: 0;
 }
 .photo img {
   width: 100%;
@@ -63,9 +59,6 @@ svg.i {
 .info h2 {
   line-height: calc(var(--head-lh) + 0.08);
   font-size: var(--fs-l);
-}
-.info p {
-  color: var(--muted);
 }
 .dates__empty {
   color: var(--muted);
@@ -118,7 +111,6 @@ svg.i {
 .go svg {
   width: 1.05em;
   height: 1.05em;
-  flex: none;
 }
 .info > .go {
   margin-top: auto;
@@ -150,19 +142,15 @@ svg.i {
   background: var(--surface);
   border: 1px solid var(--line);
 }
-@supports (
-  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-) {
+@supports (backdrop-filter: blur(1px)) {
   .glass {
     background: color-mix(in srgb, var(--surface) 72%, transparent);
     border-color: color-mix(in srgb, var(--surface) 55%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
     backdrop-filter: blur(18px) saturate(1.2);
   }
   .hot {
     background: color-mix(in srgb, var(--band) 86%, transparent);
     border-color: color-mix(in srgb, var(--on-band) 14%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
     backdrop-filter: blur(18px) saturate(1.2);
   }
 }
@@ -270,7 +258,6 @@ svg.i {
 }
 .cta-row p {
   color: var(--muted);
-  margin-top: 0.25rem;
 }
 .split .btn-row {
   margin-top: 0.5rem;
@@ -302,7 +289,6 @@ svg.i {
 .tel svg {
   width: 1.1em;
   height: 1.1em;
-  flex: none;
 }
 .tel--l .num {
   font: var(--head-weight) var(--fs-xl) / 1.1 var(--font-head);
@@ -328,6 +314,7 @@ svg.i {
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  color: var(--brand);
   pointer-events: none;
 }
 .art canvas {
@@ -340,9 +327,7 @@ svg.i {
   padding-top: 0;
 }
 .section--tint + .section,
-.section + .section--tint {
-  padding-top: clamp(3rem, 2rem + 3vw, 5rem);
-}
+.section + .section--tint,
 .section--quiet {
   padding-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
@@ -354,7 +339,6 @@ svg.i {
   text-decoration: none;
 }
 .docs a > svg {
-  flex: none;
   width: 1.6rem;
   height: 1.6rem;
   margin-top: 0.1rem;
@@ -388,10 +372,8 @@ svg.i {
   max-width: 14rem;
   margin-top: 1.25rem;
   border-radius: var(--radius-m);
-  overflow: hidden;
 }
-.duo .go,
-.duo__poster + .go {
+.duo .go {
   margin-top: 1rem;
 }
 #sachspenden .duo {
@@ -404,9 +386,6 @@ svg.i {
 }
 .dates li {
   display: grid;
-}
-.dates b {
-  font-weight: 700;
 }
 .dates span {
   opacity: 0.85;
@@ -472,7 +451,6 @@ svg.i {
 }
 .glass .tip__note {
   margin-top: 0.6rem;
-  color: var(--muted);
   font-size: var(--fs-xs);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -487,23 +465,12 @@ svg.i {
   }
 }
 
-.section__head--stack {
-  display: grid;
-  justify-content: start;
-  gap: 0.5rem;
-}
-
 .mail__addr {
   min-width: 0;
   overflow-wrap: anywhere;
   text-align: left;
 }
 
-.art__probe {
-  position: absolute;
-  visibility: hidden;
-  color: var(--brand);
-}
 .zoom,
 .zoom-view__close {
   display: grid;
@@ -514,13 +481,8 @@ svg.i {
   border: 0;
   border-radius: 50%;
   background: light-dark(rgb(255 255 255 / 0.62), rgb(22 26 20 / 0.62));
+  backdrop-filter: blur(12px) saturate(1.2);
   color: var(--ink);
-}
-@supports (backdrop-filter: blur(1px)) {
-  .zoom,
-  .zoom-view__close {
-    backdrop-filter: blur(12px) saturate(1.2);
-  }
 }
 @supports not (backdrop-filter: blur(1px)) {
   .zoom,

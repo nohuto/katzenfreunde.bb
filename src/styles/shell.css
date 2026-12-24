@@ -76,9 +76,6 @@
   font-weight: 500;
   white-space: nowrap;
 }
-.nav a:hover {
-  color: var(--ink);
-}
 .menu-btn {
   display: none;
 }
@@ -152,13 +149,11 @@
   }
   .nav a {
     min-height: 52px;
-    font-size: var(--fs-body);
     padding-inline: 0.25rem;
   }
   .quick {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    list-style: none;
     border-top: 1px solid var(--line);
   }
   .quick a {
@@ -172,7 +167,7 @@
     font-weight: 600;
     font-size: var(--fs-m);
   }
-  .quick li + li a {
+  .quick a + a {
     border-left: 1px solid var(--line);
   }
   .quick svg {
@@ -189,9 +184,6 @@
   background: var(--band);
   color: var(--on-band);
   --focus: var(--on-band);
-}
-.contact-strip h2 {
-  color: var(--on-band);
 }
 .contact-strip a {
   color: var(--on-band);
@@ -245,8 +237,6 @@
 .foot .social a {
   display: grid;
   place-items: center;
-  width: var(--touch);
-  height: var(--touch);
   border: 1px solid var(--line);
   border-radius: 50%;
 }
@@ -422,7 +412,6 @@
   box-shadow: 0 1px 2px light-dark(rgb(28 37 25 / 0.15), rgb(0 0 0 / 0.5));
 }
 .theme-switch button:focus-visible {
-  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .theme-switch svg {
@@ -437,7 +426,6 @@
     content: '';
     position: fixed;
     inset: 0;
-    -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     opacity: 0;
     visibility: hidden;
@@ -512,11 +500,9 @@
     margin-top: auto;
     padding-top: 1rem;
   }
-  .js .nav > ul > .nav__donate > a,
-  .js .nav > ul > .nav__donate > a:hover {
+  .js .nav > ul > .nav__donate > a {
     position: relative;
     isolation: isolate;
-    grid-column: 1 / -1;
     justify-content: center;
     gap: 0.6rem;
     min-height: 58px;
