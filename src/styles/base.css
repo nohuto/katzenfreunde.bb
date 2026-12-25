@@ -10,7 +10,6 @@ html {
   -webkit-text-size-adjust: 100%;
   background: var(--paper);
   scrollbar-color: var(--line-strong) var(--paper);
-  accent-color: var(--brand);
   caret-color: var(--brand);
   scroll-padding-top: 6rem;
 }

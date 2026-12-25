@@ -23,13 +23,7 @@ export function initZoom(): void {
     event.preventDefault();
     link.focus({ preventScroll: true });
     image.src = link.href;
-    image.alt =
-      link.dataset.zoom ||
-      link
-        .closest('figure')
-        ?.querySelector('figcaption')
-        ?.textContent?.trim() ||
-      '';
+    image.alt = link.dataset.zoom ?? '';
     dialog.showModal();
   });
   dialog.addEventListener('click', (event) => {

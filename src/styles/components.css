@@ -574,4 +574,5 @@ svg.i {
 }
 html:has(.zoom-view[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }

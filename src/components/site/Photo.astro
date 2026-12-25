@@ -8,6 +8,7 @@ interface Props {
   widths?: number[];
   sizes?: string;
   alt?: string;
+  caption?: string;
   class?: string;
   eager?: boolean;
   tag?: 'figure' | 'div';
@@ -20,6 +21,7 @@ const {
   name,
   sizes = '100vw',
   alt = '',
+  caption = alt,
   class: className,
   eager = false,
   tag: Tag = 'figure',
@@ -81,8 +83,8 @@ const full = zoom
     <a
       class="zoom"
       href={full.src}
-      data-zoom={alt}
-      aria-label="Foto vergrößern"
+      data-zoom={caption}
+      aria-label={`Foto vergrößern: ${caption}`}
     >
       <Icon name="arrows-out" />
     </a>

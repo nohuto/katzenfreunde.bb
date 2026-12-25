@@ -385,12 +385,15 @@
   }
 }
 .theme-switch {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.js .theme-switch {
+  display: inline-flex;
 }
 .theme-switch button {
   display: grid;
@@ -410,6 +413,12 @@
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 1px 2px light-dark(rgb(28 37 25 / 0.15), rgb(0 0 0 / 0.5));
+}
+@media (forced-colors: active) {
+  .theme-switch button[aria-pressed='true'] {
+    background: Highlight;
+    color: HighlightText;
+  }
 }
 .theme-switch button:focus-visible {
   outline-offset: 2px;

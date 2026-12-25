@@ -28,8 +28,8 @@ export function initTheme(): void {
       );
   };
   let saved = true;
-  addEventListener('pageshow', (event) => {
-    if (!event.persisted || !saved) return;
+  const restore = () => {
+    if (!saved) return;
     let stored: string | null;
     try {
       stored = localStorage.getItem(THEME_KEY);
@@ -40,7 +40,11 @@ export function initTheme(): void {
       stored === 'light' || stored === 'dark' ? stored : 'auto';
     syncThemeColor();
     mark();
+  };
+  addEventListener('pageshow', (event) => {
+    if (event.persisted) restore();
   });
+  addEventListener('storage', restore);
   group.addEventListener('click', (event) => {
     const theme =
       eventElement(event)?.closest<HTMLButtonElement>('[data-theme-set]')
