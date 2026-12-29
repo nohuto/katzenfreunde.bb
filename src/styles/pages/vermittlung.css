@@ -40,14 +40,18 @@
   background: var(--surface);
   border-radius: var(--radius-l);
 }
-.profile__photo {
+.profile__photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
   aspect-ratio: 3 / 2;
   background: var(--tint);
 }
-.profile__photo img {
+.profile__photos img {
   object-position: 50% 35%;
 }
-.profile--image-only .profile__photo {
+.profile--image-only .profile__photos {
   aspect-ratio: auto;
 }
 .profile__body {
@@ -82,7 +86,7 @@
   }
 }
 @media (max-width: 47.99rem) {
-  .profile__photo {
+  .profile__photos {
     aspect-ratio: 4 / 3;
   }
 }

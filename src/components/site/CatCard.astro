@@ -10,10 +10,14 @@ interface Props {
 }
 
 const { cat, eager = false } = Astro.props;
+const photos = cat.secondPhoto ? [cat, cat.secondPhoto] : [cat];
+const sizes = cat.secondPhoto
+  ? '(max-width: 63.99rem) 50vw, (max-width: 76rem) calc(25vw - 1.625rem), 278px'
+  : '(max-width: 63.99rem) 100vw, (max-width: 76rem) calc(50vw - 3.25rem), 556px';
 const hasText = Boolean(cat.paragraphs?.length);
 const inquiry = cat.inquiry ?? {
-  href: `${contact.mailHref}?subject=${encodeURIComponent(`Anfrage ${cat.name}`)}`,
-  label: hasText ? `Nach ${cat.name} fragen` : 'Anfragen',
+  href: `${contact.mailHref}?subject=${encodeURIComponent(`Anfrage ${cat.name ?? 'zur Katzenvermittlung'}`)}`,
+  label: hasText && cat.name ? `Nach ${cat.name} fragen` : 'Anfragen',
   icon: 'envelope-simple' as const,
 };
 ---
@@ -23,19 +27,22 @@ const inquiry = cat.inquiry ?? {
   class:list={['profile', { 'profile--image-only': !hasText }]}
   aria-label={cat.name}
 >
-  <Photo
-    name={cat.photo}
-    widths={[480, 800, 1200]}
-    sizes="(max-width: 63.99rem) 100vw, (max-width: 76rem) calc(50vw - 3.25rem), 556px"
-    alt={cat.alt}
-    class="profile__photo"
-    eager={eager}
-    zoom
-  />
+  <div class="profile__photos">
+    {photos.map(({ photo, alt }) => (
+      <Photo
+        name={photo}
+        widths={cat.secondPhoto ? [240, 480, 800] : [480, 800, 1200]}
+        sizes={sizes}
+        alt={alt}
+        eager={eager}
+        zoom
+      />
+    ))}
+  </div>
   <div class="profile__body">
     {hasText && (
       <>
-        <h3>{cat.name}</h3>
+        {cat.name && <h3>{cat.name}</h3>}
         <div>
           {cat.paragraphs!.map((paragraph) => (
             <p>{paragraph}</p>

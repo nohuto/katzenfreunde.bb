@@ -1,17 +1,38 @@
-export interface CatListing {
-  id: string;
-  name: string;
+interface CatPhoto {
   photo: string;
   alt: string;
+}
+
+export interface CatListing extends CatPhoto {
+  id: string;
+  name?: string;
+  secondPhoto?: CatPhoto;
   paragraphs?: string[];
   inquiry?: {
     href: string;
     label: string;
-    icon: 'envelope-simple' | 'whatsapp-logo';
+    icon: 'envelope-simple' | 'whatsapp-logo' | 'phone';
   };
 }
 
 export const cats: CatListing[] = [
+  {
+    id: 'juli-kaetzchen',
+    photo: 'juli-kaetzchen-1-vermittlung',
+    alt: 'Grau getigertes Kätzchen mit weißer Brust und weißen Pfoten auf einem Teppich',
+    secondPhoto: {
+      photo: 'juli-kaetzchen-2-vermittlung',
+      alt: 'Grau getigertes Kätzchen mit erhobenem Schwanz am Teppichrand',
+    },
+    paragraphs: [
+      'Wir suchen ein neues Zuhause. Wir sind im Juli geboren,sind zahm und zutraulich. Meldet euch direkt bei 0172-6943641',
+    ],
+    inquiry: {
+      href: 'tel:+491726943641',
+      label: 'Anrufen',
+      icon: 'phone',
+    },
+  },
   {
     id: 'lola',
     name: 'Lola',
