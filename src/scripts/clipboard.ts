@@ -19,7 +19,7 @@ export function initCopy(): void {
     const idle = label.textContent;
     const what = button.dataset.what;
     let reset: ReturnType<typeof setTimeout> | undefined;
-    button.addEventListener('click', async () => {
+    const copy = async () => {
       const copied = await copyText(button.dataset.copy ?? '');
       label.textContent = copied ? 'Kopiert' : 'Manuell kopieren';
       button.toggleAttribute('data-done', copied);
@@ -32,6 +32,7 @@ export function initCopy(): void {
         label.textContent = idle;
         delete button.dataset.done;
       }, COPY_RESET_MS);
-    });
+    };
+    button.addEventListener('click', () => void copy());
   }
 }
