@@ -25,7 +25,7 @@ export const cats: CatListing[] = [
       alt: 'Grau getigertes Kätzchen mit erhobenem Schwanz am Teppichrand',
     },
     paragraphs: [
-      'Wir suchen ein neues Zuhause. Wir sind im Juli geboren,sind zahm und zutraulich. Meldet euch direkt bei 0172-6943641',
+      'Wir suchen ein neues Zuhause. Wir sind im Juli geboren, sind zahm und zutraulich. Meldet euch direkt bei 0172-6943641',
     ],
     inquiry: {
       href: 'tel:+491726943641',
